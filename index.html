@@ -6,266 +6,210 @@
 <title>Spanish Level Test — SAT Style</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FAF7F2; --card: #FFFFFF; --accent: #C2491D; --accent-light: #F5E6DF;
-    --text: #2B2420; --text-muted: #8A7E76; --border: #E8E0D8;
-    --success: #3D8B37; --error: #C2491D; --warning: #D4910A;
-    --level-a10: #C2491D; --level-a11: #D4910A; --level-a12: #3D8B37;
-    --radius: 12px; --shadow: 0 2px 12px rgba(43,36,32,0.08);
-    --admin-bg: #1a1a2e; --admin-card: #22223a; --admin-accent: #e0a458;
-    --admin-text: #e8e4dc; --admin-border: #3a3a5c;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+:root{--bg:#FAF7F2;--card:#FFF;--accent:#C2491D;--accent-light:#F5E6DF;--text:#2B2420;--text-muted:#8A7E76;--border:#E8E0D8;--success:#3D8B37;--error:#C2491D;--warning:#D4910A;--radius:12px;--shadow:0 2px 12px rgba(43,36,32,.08);
+--ab:#1a1a2e;--ac:#22223a;--aa:#e0a458;--at:#e8e4dc;--abr:#3a3a5c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center}
 
-  /* ── Header ── */
-  header { width:100%; padding:24px 32px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); background:var(--card); }
-  .logo { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--accent); letter-spacing:-0.5px; cursor:pointer; }
-  .logo span { color:var(--text); }
-  .header-right { display:flex; align-items:center; gap:14px; }
-  .header-info { font-size:0.82rem; color:var(--text-muted); font-weight:500; }
-  .admin-link { font-size:0.78rem; color:var(--text-muted); text-decoration:none; cursor:pointer; padding:4px 10px; border:1px solid var(--border); border-radius:6px; transition:all 0.2s; }
-  .admin-link:hover { color:var(--accent); border-color:var(--accent); }
+/* TEST UI */
+header{width:100%;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:var(--card)}
+.logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--accent);cursor:pointer}.logo span{color:var(--text)}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.header-info{font-size:.82rem;color:var(--text-muted);font-weight:500}
+.admin-link{font-size:.76rem;color:var(--text-muted);cursor:pointer;padding:3px 10px;border:1px solid var(--border);border-radius:6px;text-decoration:none;transition:all .2s}
+.admin-link:hover{color:var(--accent);border-color:var(--accent)}
+main{width:100%;max-width:700px;padding:24px 20px 130px;flex:1}
+.progress-section{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.level-badge{padding:4px 12px;border-radius:16px;font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--accent-light);color:var(--accent)}
+.progress-bar-bg{width:100%;height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:4px;transition:width .5s;background:var(--accent)}
+.progress-count{font-size:.78rem;color:var(--text-muted)}
+#chat{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;min-height:200px}
+.msg{max-width:85%;padding:13px 17px;border-radius:16px;font-size:.93rem;line-height:1.55;animation:fadeUp .3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.msg.system{align-self:center;background:var(--accent-light);color:var(--accent);font-weight:600;text-align:center;font-size:.86rem;border-radius:10px;max-width:100%}
+.input-area{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);padding:14px 20px;display:flex;gap:10px;justify-content:center}
+.input-area form{display:flex;gap:10px;width:100%;max-width:700px}
+#userInput{flex:1;padding:11px 16px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:.93rem;outline:none;transition:border-color .2s}
+#userInput:focus{border-color:var(--accent)}
+.btn{padding:11px 22px;border:none;border-radius:10px;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#A83C16}
 
-  /* ── Test UI ── */
-  main { width:100%; max-width:680px; padding:32px 20px 120px; flex:1; }
-  .progress-section { background:var(--card); border-radius:var(--radius); padding:24px; margin-bottom:24px; box-shadow:var(--shadow); }
-  .progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
-  .level-badge { display:inline-flex; align-items:center; padding:5px 14px; border-radius:20px; font-size:0.8rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
-  .level-a10 { background:#FDEEE8; color:var(--level-a10); }
-  .level-a11 { background:#FDF3E0; color:var(--level-a11); }
-  .level-a12 { background:#E8F5E8; color:var(--level-a12); }
-  .progress-bar-container { width:100%; height:8px; background:var(--border); border-radius:4px; overflow:hidden; }
-  .progress-bar { height:100%; border-radius:4px; transition:width 0.5s ease; background:var(--accent); }
-  .progress-count { font-size:0.8rem; color:var(--text-muted); }
-  #chat { display:flex; flex-direction:column; gap:12px; margin-bottom:20px; min-height:200px; }
-  .msg { max-width:85%; padding:14px 18px; border-radius:16px; font-size:0.95rem; line-height:1.55; animation:fadeUp 0.3s ease; }
-  @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-  .msg.bot { align-self:flex-start; background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow); border-bottom-left-radius:4px; }
-  .msg.user { align-self:flex-end; background:var(--accent); color:#fff; border-bottom-right-radius:4px; }
-  .msg.system { align-self:center; background:var(--accent-light); color:var(--accent); font-weight:600; text-align:center; font-size:0.88rem; border-radius:10px; max-width:100%; }
-  .input-area { position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--border); padding:16px 20px; display:flex; gap:10px; justify-content:center; }
-  .input-area form { display:flex; gap:10px; width:100%; max-width:680px; }
-  #userInput { flex:1; padding:12px 18px; border:2px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.95rem; outline:none; transition:border-color 0.2s; }
-  #userInput:focus { border-color:var(--accent); }
-  .btn { padding:12px 24px; border:none; border-radius:10px; font-family:inherit; font-size:0.9rem; font-weight:600; cursor:pointer; transition:all 0.2s; }
-  .btn-primary { background:var(--accent); color:#fff; }
-  .btn-primary:hover { background:#A83C16; }
-  .btn:disabled { opacity:0.5; cursor:not-allowed; }
+/* REPORT */
+.report{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-top:12px}
+.report h2{font-family:'DM Serif Display',serif;font-size:1.35rem;margin-bottom:8px}
+.report h3{font-family:'DM Serif Display',serif;font-size:1rem;margin:24px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+.overall-box{margin:14px 0;padding:18px;border-radius:var(--radius);text-align:center;font-size:1.1rem;font-weight:700}
+.overall-box.high{background:#E8F5E8;color:var(--success)}.overall-box.mid{background:#FDF3E0;color:var(--warning)}.overall-box.low{background:#FDEEE8;color:var(--error)}
+.stats-row{display:flex;justify-content:center;gap:20px;margin:16px 0;padding:14px;background:var(--bg);border-radius:var(--radius)}
+.stat-item{text-align:center}.stat-num{font-size:1.3rem;font-weight:700}.stat-lbl{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.eval-text{background:#f8f5f0;border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:16px;font-size:.88rem;line-height:1.65;white-space:pre-wrap}
+.eval-title{font-family:'DM Serif Display',serif;font-size:1rem;margin-bottom:8px;color:var(--accent)}
+.level-card{background:var(--bg);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.level-card-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.level-card-title{font-weight:700;font-size:.92rem}.level-card-score{font-size:.76rem;color:var(--text-muted);margin-top:2px}
+.lvl-tag{padding:3px 10px;border-radius:14px;font-size:.72rem;font-weight:700}.lvl-tag.pass{background:#E8F5E8;color:var(--success)}.lvl-tag.fail{background:#FDEEE8;color:var(--error)}
+.verb-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.vb-name{font-size:.8rem;font-weight:600;min-width:90px;text-transform:capitalize}
+.vb-bar-bg{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.vb-bar{height:100%;border-radius:3px}
+.vb-score{font-size:.76rem;color:var(--text-muted);min-width:30px;text-align:right}
+.mistake-hdr{font-size:.8rem;font-weight:700;color:var(--accent);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.ans-row{padding:8px 0;border-bottom:1px solid #f0ebe5;font-size:.85rem;line-height:1.5}
+.ans-row:last-child{border-bottom:none}
+.ans-en{color:var(--text-muted)}.ans-stu{font-weight:600}.ans-ok{color:var(--success)}.ans-bad{color:var(--error)}.ans-icon{margin-right:5px}
+.restart-btn{display:block;margin:24px auto 0;padding:13px 36px;font-size:.95rem}
 
-  /* ── Report ── */
-  .report { background:var(--card); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); margin-top:12px; }
-  .report h2 { font-family:'DM Serif Display',serif; font-size:1.4rem; margin-bottom:8px; }
-  .report h3 { font-family:'DM Serif Display',serif; font-size:1.05rem; margin:28px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--border); }
-  .overall-box { margin:16px 0 0; padding:20px; border-radius:var(--radius); text-align:center; font-size:1.15rem; font-weight:700; }
-  .overall-box.high { background:#E8F5E8; color:var(--success); }
-  .overall-box.mid { background:#FDF3E0; color:var(--warning); }
-  .overall-box.low { background:#FDEEE8; color:var(--error); }
-  .overall-stats { display:flex; justify-content:center; gap:24px; margin:20px 0 8px; padding:16px; background:var(--bg); border-radius:var(--radius); }
-  .stat-item { text-align:center; }
-  .stat-number { font-size:1.4rem; font-weight:700; }
-  .stat-label { font-size:0.75rem; color:var(--text-muted); margin-top:2px; text-transform:uppercase; letter-spacing:0.5px; }
-  .level-card { background:var(--bg); border-radius:var(--radius); padding:18px; margin-bottom:14px; }
-  .level-card-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
-  .level-card-title { font-weight:700; font-size:0.95rem; }
-  .level-card-score { font-size:0.78rem; color:var(--text-muted); margin-top:3px; }
-  .level-tag { padding:3px 12px; border-radius:16px; font-size:0.75rem; font-weight:700; white-space:nowrap; }
-  .level-tag.passed { background:#E8F5E8; color:var(--success); }
-  .level-tag.failed { background:#FDEEE8; color:var(--error); }
-  .verb-breakdown { display:flex; flex-direction:column; gap:8px; }
-  .verb-row { display:flex; align-items:center; gap:10px; }
-  .verb-name { font-size:0.82rem; font-weight:600; min-width:100px; text-transform:capitalize; }
-  .verb-bar-bg { flex:1; height:7px; background:var(--border); border-radius:4px; overflow:hidden; }
-  .verb-bar-fill { height:100%; border-radius:4px; transition:width 0.5s ease; }
-  .verb-pct { font-size:0.78rem; color:var(--text-muted); min-width:32px; text-align:right; }
-  .mistakes-level-title { font-size:0.82rem; font-weight:700; color:var(--accent); margin:14px 0 6px; text-transform:uppercase; letter-spacing:0.5px; }
-  .answer-row { padding:10px 0; border-bottom:1px solid #f0ebe5; font-size:0.88rem; line-height:1.5; }
-  .answer-row:last-child { border-bottom:none; }
-  .answer-row .english { color:var(--text-muted); }
-  .answer-row .student { font-weight:600; }
-  .answer-row .correct-ans { color:var(--success); }
-  .answer-row .wrong-ans { color:var(--error); }
-  .answer-row .icon { margin-right:6px; }
-  .restart-btn { display:block; margin:28px auto 0; padding:14px 40px; font-size:1rem; }
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:1000}
+.modal{background:var(--card);border-radius:var(--radius);padding:32px;max-width:380px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.15);text-align:center}
+.modal h3{font-family:'DM Serif Display',serif;margin-bottom:16px}
+.modal input{width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:8px;font-family:inherit;font-size:.9rem;margin-bottom:12px;outline:none}
+.modal input:focus{border-color:var(--accent)}
+.modal .err{color:var(--error);font-size:.82rem;margin-bottom:8px}
 
-  /* ── AI Evaluation box ── */
-  .ai-eval { background:#f8f5f0; border:1px solid var(--border); border-radius:var(--radius); padding:20px; margin-top:20px; white-space:pre-wrap; font-size:0.88rem; line-height:1.6; }
-  .ai-eval-loading { text-align:center; color:var(--text-muted); padding:24px; }
-  .ai-eval-title { font-family:'DM Serif Display',serif; font-size:1rem; margin-bottom:10px; color:var(--accent); }
+/* ADMIN */
+#adminPanel{display:none;background:var(--ab);color:var(--at);min-height:100vh;width:100%}
+.adm-hdr{padding:18px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--abr);flex-wrap:wrap;gap:10px}
+.adm-hdr .logo{color:var(--aa)}.adm-hdr .logo span{color:var(--at)}
+.adm-nav{display:flex;gap:4px;flex-wrap:wrap}
+.adm-nav button{padding:7px 14px;background:transparent;border:1px solid var(--abr);color:var(--at);border-radius:8px;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s}
+.adm-nav button.active,.adm-nav button:hover{background:var(--aa);color:var(--ab);border-color:var(--aa)}
+.adm-exit{padding:7px 14px;background:transparent;border:1px solid #e05555;color:#e05555;border-radius:8px;font-family:inherit;font-size:.8rem;cursor:pointer}
+.adm-exit:hover{background:#e05555;color:#fff}
+.adm-content{max-width:1100px;margin:0 auto;padding:20px 16px}
+.adm-sec{display:none}.adm-sec.active{display:block}
+.adm-h2{font-family:'DM Serif Display',serif;color:var(--aa);font-size:1.2rem;margin-bottom:4px}
 
-  /* ── Password Modal ── */
-  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1000; }
-  .modal { background:var(--card); border-radius:var(--radius); padding:32px; max-width:380px; width:90%; box-shadow:0 8px 32px rgba(0,0,0,0.15); text-align:center; }
-  .modal h3 { font-family:'DM Serif Display',serif; margin-bottom:16px; }
-  .modal input { width:100%; padding:10px 14px; border:2px solid var(--border); border-radius:8px; font-family:inherit; font-size:0.9rem; margin-bottom:12px; outline:none; }
-  .modal input:focus { border-color:var(--accent); }
-  .modal .error-msg { color:var(--error); font-size:0.82rem; margin-bottom:8px; }
+/* Admin tables */
+.adm-tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:.82rem}
+.adm-tbl th{text-align:left;padding:8px 10px;background:var(--abr);color:var(--aa);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px}
+.adm-tbl td{padding:8px 10px;border-bottom:1px solid var(--abr);vertical-align:top}
+.adm-tbl tr:hover td{background:rgba(224,164,88,.05)}
+.adm-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.7rem;font-weight:700;background:rgba(224,164,88,.2);color:var(--aa)}
+.accept-list{font-size:.75rem;color:#aaa;line-height:1.5}
+.accept-item{display:inline-block;background:var(--abr);padding:1px 6px;border-radius:3px;margin:1px}
 
-  /* ── Admin Panel ── */
-  #adminPanel { display:none; background:var(--admin-bg); color:var(--admin-text); min-height:100vh; width:100%; }
-  .admin-header { padding:20px 32px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--admin-border); }
-  .admin-header .logo { color:var(--admin-accent); }
-  .admin-header .logo span { color:var(--admin-text); }
-  .admin-nav { display:flex; gap:4px; }
-  .admin-nav button { padding:8px 16px; background:transparent; border:1px solid var(--admin-border); color:var(--admin-text); border-radius:8px; font-family:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.2s; }
-  .admin-nav button.active, .admin-nav button:hover { background:var(--admin-accent); color:var(--admin-bg); border-color:var(--admin-accent); }
-  .admin-exit { padding:8px 16px; background:transparent; border:1px solid #e05555; color:#e05555; border-radius:8px; font-family:inherit; font-size:0.82rem; cursor:pointer; }
-  .admin-exit:hover { background:#e05555; color:#fff; }
-  .admin-content { max-width:1100px; margin:0 auto; padding:24px 20px; }
-  .admin-section { display:none; }
-  .admin-section.active { display:block; }
+/* Admin forms */
+.adm-form{background:var(--ac);border:1px solid var(--abr);border-radius:var(--radius);padding:20px;margin-top:14px}
+.adm-form label{display:block;font-size:.75rem;color:var(--aa);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 3px}
+.adm-form label:first-child{margin-top:0}
+.adm-form input,.adm-form select,.adm-form textarea{width:100%;padding:7px 10px;background:var(--ab);border:1px solid var(--abr);color:var(--at);border-radius:6px;font-family:inherit;font-size:.83rem}
+.adm-form textarea{min-height:55px;resize:vertical}
+.adm-form-row{display:flex;gap:10px;margin-top:14px}
+.adm-btn{padding:7px 16px;border:none;border-radius:8px;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s}
+.adm-btn-p{background:var(--aa);color:var(--ab)}.adm-btn-p:hover{background:#c88e40}
+.adm-btn-d{background:#e05555;color:#fff}.adm-btn-d:hover{background:#c04040}
+.adm-btn-g{background:transparent;border:1px solid var(--abr);color:var(--at)}
+.adm-search{margin:14px 0}.adm-search input{max-width:400px}
 
-  /* Admin tables */
-  .admin-table { width:100%; border-collapse:collapse; margin-top:16px; font-size:0.85rem; }
-  .admin-table th { text-align:left; padding:10px 12px; background:var(--admin-border); color:var(--admin-accent); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; border-radius:4px; }
-  .admin-table td { padding:10px 12px; border-bottom:1px solid var(--admin-border); vertical-align:top; }
-  .admin-table tr:hover td { background:rgba(224,164,88,0.05); }
-  .admin-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.72rem; font-weight:700; }
-  .admin-badge.lvl0 { background:#C2491D33; color:#e88a6a; }
-  .admin-badge.lvl1 { background:#D4910A33; color:#e8c36a; }
-  .admin-badge.lvl2 { background:#3D8B3733; color:#7ecf78; }
-  .accept-list { font-size:0.78rem; color:#aaa; line-height:1.6; }
-  .accept-item { display:inline-block; background:var(--admin-border); padding:2px 8px; border-radius:4px; margin:2px; }
+/* Result cards */
+.res-card{background:var(--ac);border:1px solid var(--abr);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.res-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.res-name{font-weight:700;font-size:.95rem}.res-date{font-size:.75rem;color:#888}
+.res-level{font-size:.85rem;color:var(--aa);font-weight:700}
+.res-toggle{font-size:.76rem;color:var(--aa);cursor:pointer;text-decoration:underline;margin-top:6px;display:inline-block}
+.res-detail{display:none;margin-top:10px;font-size:.8rem}.res-detail.open{display:block}
+.res-ans{padding:5px 0;border-bottom:1px solid var(--abr)}.res-ans:last-child{border-bottom:none}
+.ai-eval{background:#2a2a40;border:1px solid var(--abr);border-radius:var(--radius);padding:16px;margin-top:12px;white-space:pre-wrap;font-size:.82rem;line-height:1.6;color:var(--at)}
+.ai-eval-t{font-family:'DM Serif Display',serif;font-size:.95rem;margin-bottom:8px;color:var(--aa)}
 
-  /* Admin forms */
-  .admin-form { background:var(--admin-card); border:1px solid var(--admin-border); border-radius:var(--radius); padding:24px; margin-top:16px; }
-  .admin-form label { display:block; font-size:0.78rem; color:var(--admin-accent); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; margin-top:14px; }
-  .admin-form label:first-child { margin-top:0; }
-  .admin-form input, .admin-form select, .admin-form textarea { width:100%; padding:8px 12px; background:var(--admin-bg); border:1px solid var(--admin-border); color:var(--admin-text); border-radius:6px; font-family:inherit; font-size:0.85rem; }
-  .admin-form textarea { min-height:60px; resize:vertical; }
-  .admin-form-actions { display:flex; gap:10px; margin-top:18px; }
-  .admin-btn { padding:8px 20px; border:none; border-radius:8px; font-family:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.2s; }
-  .admin-btn-primary { background:var(--admin-accent); color:var(--admin-bg); }
-  .admin-btn-primary:hover { background:#c88e40; }
-  .admin-btn-danger { background:#e05555; color:#fff; }
-  .admin-btn-danger:hover { background:#c04040; }
-  .admin-btn-ghost { background:transparent; border:1px solid var(--admin-border); color:var(--admin-text); }
-  .admin-search { margin-bottom:16px; }
-  .admin-search input { max-width:400px; }
-
-  /* Student results */
-  .result-card { background:var(--admin-card); border:1px solid var(--admin-border); border-radius:var(--radius); padding:20px; margin-bottom:16px; }
-  .result-card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-  .result-card-name { font-weight:700; font-size:1rem; }
-  .result-card-date { font-size:0.78rem; color:#888; }
-  .result-card-level { font-size:0.88rem; color:var(--admin-accent); font-weight:700; }
-  .result-detail-toggle { font-size:0.78rem; color:var(--admin-accent); cursor:pointer; text-decoration:underline; margin-top:8px; display:inline-block; }
-  .result-detail { display:none; margin-top:12px; font-size:0.82rem; }
-  .result-detail.open { display:block; }
-  .result-answer { padding:6px 0; border-bottom:1px solid var(--admin-border); }
-  .result-answer:last-child { border-bottom:none; }
-
-  /* API key input */
-  .api-key-section { background:var(--admin-card); border:1px solid var(--admin-border); border-radius:var(--radius); padding:16px; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
-  .api-key-section input { flex:1; }
-  .api-key-section label { white-space:nowrap; font-size:0.82rem; color:var(--admin-accent); }
-
-  @media (max-width:600px) {
-    header { padding:16px; }
-    main { padding:16px 12px 120px; }
-    .progress-section { padding:18px; }
-    .msg { max-width:92%; }
-    .report { padding:20px 16px; }
-    .overall-stats { gap:12px; }
-    .verb-name { min-width:80px; }
-    .admin-content { padding:16px 12px; }
-    .admin-nav { flex-wrap:wrap; }
-    .admin-table { font-size:0.78rem; }
-    .admin-table td, .admin-table th { padding:6px 8px; }
-  }
+@media(max-width:600px){header{padding:14px}main{padding:14px 12px 120px}.msg{max-width:92%}.report{padding:20px 14px}.stats-row{gap:12px}.vb-name{min-width:70px}.adm-content{padding:12px 10px}.adm-tbl{font-size:.75rem}.adm-tbl td,.adm-tbl th{padding:5px 6px}}
 </style>
 </head>
 <body>
 
-<!-- ═══════════════ TEST VIEW ═══════════════ -->
-<div id="testView" style="width:100%;display:flex;flex-direction:column;align-items:center;">
-  <header>
-    <div class="logo" onclick="location.reload()">Nivel<span>SAT</span></div>
-    <div class="header-right">
-      <span class="header-info" id="headerInfo">Spanish Level Test</span>
-      <a class="admin-link" onclick="showPasswordModal()">Admin</a>
-    </div>
-  </header>
-
-  <main>
-    <div class="progress-section" id="progressSection">
-      <div class="progress-header">
-        <span class="level-badge level-a10" id="levelBadge">A.1.0</span>
-        <span class="progress-count" id="questionCount">—</span>
-      </div>
-      <div class="progress-bar-container">
-        <div class="progress-bar" id="progressBar" style="width:0%"></div>
-      </div>
-    </div>
-    <div id="chat"></div>
-  </main>
-
-  <div class="input-area" id="inputArea">
-    <form id="inputForm" onsubmit="handleSubmit(event)">
-      <input type="text" id="userInput" placeholder="Write the Spanish translation..." autocomplete="off" autofocus>
-      <button type="submit" class="btn btn-primary" id="sendBtn">Send</button>
-    </form>
+<!-- ══════ TEST VIEW ══════ -->
+<div id="testView" style="width:100%;display:flex;flex-direction:column;align-items:center">
+<header>
+  <div class="logo" onclick="location.reload()">Nivel<span>SAT</span></div>
+  <div class="hdr-right">
+    <span class="header-info">Spanish Level Test</span>
+    <a class="admin-link" onclick="showPwModal()">Admin</a>
   </div>
+</header>
+<main>
+  <div class="progress-section" id="progressSection">
+    <div class="progress-header">
+      <span class="level-badge" id="levelBadge">A.1.0</span>
+      <span class="progress-count" id="qCount">—</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="pBar" style="width:0%"></div></div>
+  </div>
+  <div id="chat"></div>
+</main>
+<div class="input-area" id="inputArea">
+  <form id="inputForm" onsubmit="handleSubmit(event)">
+    <input type="text" id="userInput" placeholder="Write the Spanish translation..." autocomplete="off" autofocus>
+    <button type="submit" class="btn btn-primary">Send</button>
+  </form>
+</div>
 </div>
 
-<!-- ═══════════════ PASSWORD MODAL ═══════════════ -->
-<div id="passwordModal" class="modal-overlay" style="display:none;" onclick="if(event.target===this)this.style.display='none'">
+<!-- ══════ PASSWORD MODAL ══════ -->
+<div id="pwModal" class="modal-ov" style="display:none" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal">
     <h3>Admin Access</h3>
-    <div id="pwError" class="error-msg" style="display:none;">Incorrect password</div>
-    <input type="password" id="pwInput" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')checkPassword()">
-    <button class="btn btn-primary" style="width:100%" onclick="checkPassword()">Enter</button>
+    <div id="pwErr" class="err" style="display:none">Incorrect password</div>
+    <input type="password" id="pwInput" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')checkPw()">
+    <button class="btn btn-primary" style="width:100%" onclick="checkPw()">Enter</button>
   </div>
 </div>
 
-<!-- ═══════════════ ADMIN PANEL ═══════════════ -->
+<!-- ══════ ADMIN PANEL ══════ -->
 <div id="adminPanel">
-  <div class="admin-header">
-    <div class="logo">Nivel<span>SAT</span> <span style="font-size:0.7rem;color:var(--admin-accent);margin-left:8px;">ADMIN</span></div>
-    <div style="display:flex;align-items:center;gap:12px;">
-      <div class="admin-nav">
-        <button class="active" onclick="switchAdminTab('sentences',this)">Sentence Bank</button>
-        <button onclick="switchAdminTab('results',this)">Student Results</button>
-        <button onclick="switchAdminTab('settings',this)">Settings</button>
+  <div class="adm-hdr">
+    <div class="logo">Nivel<span>SAT</span> <span style="font-size:.65rem;color:var(--aa);margin-left:6px">ADMIN</span></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="adm-nav">
+        <button class="active" onclick="admTab('sentences',this)">Sentence Bank</button>
+        <button onclick="admTab('levels',this)">Levels</button>
+        <button onclick="admTab('results',this)">Student Results</button>
+        <button onclick="admTab('settings',this)">Settings</button>
       </div>
-      <button class="admin-exit" onclick="exitAdmin()">Exit Admin</button>
+      <button class="adm-exit" onclick="exitAdm()">Exit</button>
     </div>
   </div>
-  <div class="admin-content">
-
-    <!-- ── Sentence Bank Tab ── -->
-    <div id="tab-sentences" class="admin-section active">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-family:'DM Serif Display',serif;color:var(--admin-accent);">Sentence Bank</h2>
-        <button class="admin-btn admin-btn-primary" onclick="showAddForm()">+ Add Sentence</button>
+  <div class="adm-content">
+    <!-- Sentence Bank -->
+    <div id="tab-sentences" class="adm-sec active">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 class="adm-h2">Sentence Bank</h2>
+        <button class="adm-btn adm-btn-p" onclick="showAddSentence()">+ Add Sentence</button>
       </div>
-      <div class="admin-search" style="margin-top:16px;">
-        <input type="text" id="sentenceSearch" placeholder="Search sentences..." oninput="renderSentenceTable()">
+      <div class="adm-search"><input type="text" id="sSearch" placeholder="Search sentences..." oninput="renderSentences()"></div>
+      <div id="addSentenceBox"></div>
+      <div id="sentenceTbl"></div>
+    </div>
+    <!-- Levels -->
+    <div id="tab-levels" class="adm-sec">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 class="adm-h2">Manage Levels</h2>
+        <button class="adm-btn adm-btn-p" onclick="showAddLevel()">+ Add Level</button>
       </div>
-      <div id="addFormContainer"></div>
-      <div id="sentenceTableContainer"></div>
+      <div id="addLevelBox"></div>
+      <div id="levelsList"></div>
     </div>
-
-    <!-- ── Student Results Tab ── -->
-    <div id="tab-results" class="admin-section">
-      <h2 style="font-family:'DM Serif Display',serif;color:var(--admin-accent);">Student Results</h2>
-      <div id="resultsContainer" style="margin-top:16px;"></div>
+    <!-- Results -->
+    <div id="tab-results" class="adm-sec">
+      <h2 class="adm-h2">Student Results</h2>
+      <div id="resultsBox" style="margin-top:14px"></div>
     </div>
-
-    <!-- ── Settings Tab ── -->
-    <div id="tab-settings" class="admin-section">
-      <h2 style="font-family:'DM Serif Display',serif;color:var(--admin-accent);">Settings</h2>
-      <div class="admin-form" style="max-width:500px;">
+    <!-- Settings -->
+    <div id="tab-settings" class="adm-sec">
+      <h2 class="adm-h2">Settings</h2>
+      <div class="adm-form" style="max-width:480px">
         <label>Admin Password</label>
-        <input type="text" id="settingsPassword" value="">
+        <input type="text" id="sPassword">
         <label>Anthropic API Key (for AI evaluation)</label>
-        <input type="password" id="settingsApiKey" placeholder="sk-ant-..." value="">
-        <p style="font-size:0.75rem;color:#888;margin-top:6px;">The API key is stored locally in your browser. It is only used to evaluate student results via Claude.</p>
-        <label>Pass threshold (%)</label>
-        <input type="number" id="settingsThreshold" value="60" min="0" max="100">
-        <div class="admin-form-actions">
-          <button class="admin-btn admin-btn-primary" onclick="saveSettings()">Save Settings</button>
-        </div>
+        <input type="password" id="sApiKey" placeholder="sk-ant-...">
+        <p style="font-size:.72rem;color:#888;margin-top:4px">Stored locally in your browser. Used only to evaluate student results via Claude.</p>
+        <label>Pass Threshold (%)</label>
+        <input type="number" id="sThreshold" min="0" max="100">
+        <div class="adm-form-row"><button class="adm-btn adm-btn-p" onclick="saveSettings()">Save Settings</button></div>
       </div>
     </div>
   </div>
@@ -273,726 +217,448 @@
 
 <script>
 // ════════════════════════════════════════════════
-// ADMIN PASSWORD & SETTINGS (stored in localStorage)
+// SETTINGS (localStorage)
 // ════════════════════════════════════════════════
-const DEFAULT_PASSWORD = 'admin123';
-function getSettings() {
-  try { return JSON.parse(localStorage.getItem('nivelsat_settings')) || {}; } catch(e) { return {}; }
-}
-function saveSettingsObj(s) { localStorage.setItem('nivelsat_settings', JSON.stringify(s)); }
+const DEF_PW='admin123';
+function getS(){try{return JSON.parse(localStorage.getItem('ns_settings'))||{}}catch(e){return{}}}
+function setS(s){localStorage.setItem('ns_settings',JSON.stringify(s))}
+function getPw(){return getS().pw||DEF_PW}
+function getKey(){return getS().apiKey||''}
+function getThresh(){return getS().threshold||60}
 
-function getPassword() { return getSettings().password || DEFAULT_PASSWORD; }
-function getApiKey() { return getSettings().apiKey || ''; }
-function getThreshold() { return getSettings().threshold || 60; }
-
-function showPasswordModal() {
-  $('passwordModal').style.display = 'flex';
-  $('pwInput').value = '';
-  $('pwError').style.display = 'none';
-  setTimeout(() => $('pwInput').focus(), 100);
-}
-
-function checkPassword() {
-  if ($('pwInput').value === getPassword()) {
-    $('passwordModal').style.display = 'none';
-    enterAdmin();
-  } else {
-    $('pwError').style.display = 'block';
-  }
-}
-
-function enterAdmin() {
-  $('testView').style.display = 'none';
-  $('adminPanel').style.display = 'block';
-  document.body.style.background = 'var(--admin-bg)';
-  $('settingsPassword').value = getPassword();
-  $('settingsApiKey').value = getApiKey();
-  $('settingsThreshold').value = getThreshold();
-  renderSentenceTable();
-  renderResults();
-}
-
-function exitAdmin() {
-  $('adminPanel').style.display = 'none';
-  $('testView').style.display = 'flex';
-  document.body.style.background = 'var(--bg)';
-}
-
-function saveSettings() {
-  const s = getSettings();
-  s.password = $('settingsPassword').value || DEFAULT_PASSWORD;
-  s.apiKey = $('settingsApiKey').value || '';
-  s.threshold = parseInt($('settingsThreshold').value) || 60;
-  saveSettingsObj(s);
-  alert('Settings saved!');
-}
-
-function switchAdminTab(tab, btn) {
-  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.admin-nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  btn.classList.add('active');
-  if (tab === 'results') renderResults();
-}
+function showPwModal(){$('pwModal').style.display='flex';$('pwInput').value='';$('pwErr').style.display='none';setTimeout(()=>$('pwInput').focus(),100)}
+function checkPw(){if($('pwInput').value===getPw()){$('pwModal').style.display='none';enterAdm()}else $('pwErr').style.display='block'}
+function enterAdm(){$('testView').style.display='none';$('adminPanel').style.display='block';document.body.style.background='var(--ab)';$('sPassword').value=getPw();$('sApiKey').value=getKey();$('sThreshold').value=getThresh();renderSentences();renderLevels();renderResults()}
+function exitAdm(){$('adminPanel').style.display='none';$('testView').style.display='flex';document.body.style.background='var(--bg)'}
+function saveSettings(){const s=getS();s.pw=$('sPassword').value||DEF_PW;s.apiKey=$('sApiKey').value||'';s.threshold=parseInt($('sThreshold').value)||60;setS(s);alert('Settings saved!')}
+function admTab(t,b){document.querySelectorAll('.adm-sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.adm-nav button').forEach(x=>x.classList.remove('active'));$('tab-'+t).classList.add('active');b.classList.add('active');if(t==='results')renderResults();if(t==='levels')renderLevels()}
 
 // ════════════════════════════════════════════════
-// SENTENCE BANK
+// SENTENCE BANK — DEFAULT DATA
 // ════════════════════════════════════════════════
-let LEVELS = [
-  {
-    id: 'A.1.0', name: 'A.1.0 — Identity', color: 'a10',
-    simpleVerbs: [
-      { verb:'ser', closed:[
-        { q:'Are you from Madrid?', accept:['eres de madrid','tu eres de madrid','tú eres de madrid'], key:'¿Eres de Madrid?' },
-        { q:'Are you tall?', accept:['eres alto','eres alta','tu eres alto','tu eres alta','tú eres alto','tú eres alta'], key:'¿Eres alto/a?' },
-        { q:'Are you intelligent?', accept:['eres inteligente','tu eres inteligente','tú eres inteligente'], key:'¿Eres inteligente?' },
-      ], open:[
-        { q:'Where are you from?', accept:['de donde eres','de donde eres tu','de donde eres tú'], key:'¿De dónde eres?' },
-        { q:'What are you like?', accept:['como eres','como eres tu','como eres tú'], key:'¿Cómo eres?' },
-      ]},
-      { verb:'estar', closed:[
-        { q:'Are you well?', accept:['estas bien','estás bien','tu estas bien','tú estás bien'], key:'¿Estás bien?' },
-      ], open:[
-        { q:'How are you?', accept:['como estas','como estás','como estas tu','como estás tú'], key:'¿Cómo estás?' },
-        { q:"How's it going?", accept:['que tal','como estas','como estás','como va','como te va'], key:'¿Qué tal?' },
-      ]},
-      { verb:'tener', closed:[
-        { q:'Do you have siblings?', accept:['tienes hermanos','tu tienes hermanos','tú tienes hermanos'], key:'¿Tienes hermanos?' },
-        { q:'Are you 20 years old?', accept:['tienes 20 años','tienes 20 anos','tienes veinte años','tienes veinte anos','tu tienes 20 años','tú tienes 20 años'], key:'¿Tienes 20 años?' },
-      ], open:[
-        { q:'How old are you?', accept:['cuantos años tienes','cuantos anos tienes','cuántos años tienes'], key:'¿Cuántos años tienes?' },
-        { q:'How many siblings do you have?', accept:['cuantos hermanos tienes','cuántos hermanos tienes'], key:'¿Cuántos hermanos tienes?' },
-      ]},
-      { verb:'hablar', closed:[
-        { q:'Do you speak Spanish?', accept:['hablas español','hablas espanol','tu hablas español','tú hablas español'], key:'¿Hablas español?' },
-        { q:'Do you speak English?', accept:['hablas inglés','hablas ingles','tu hablas inglés','tú hablas inglés','tu hablas ingles'], key:'¿Hablas inglés?' },
-      ], open:[
-        { q:'What languages do you speak?', accept:['que idiomas hablas','qué idiomas hablas','que lenguas hablas'], key:'¿Qué idiomas hablas?' },
-      ]},
-      { verb:'vivir', closed:[
-        { q:'Do you live in Spain?', accept:['vives en españa','vives en espana','tu vives en españa','tú vives en españa'], key:'¿Vives en España?' },
-      ], open:[
-        { q:'Where do you live?', accept:['donde vives','dónde vives','donde vives tu','dónde vives tú'], key:'¿Dónde vives?' },
-      ]},
-    ],
-    complexPrompts: [
-      { q:'I am from Spain but I live in Germany.', accept:['soy de españa pero vivo en alemania','soy de espana pero vivo en alemania'], key:'Soy de España pero vivo en Alemania.' },
-      { q:'I speak Spanish because I live in Madrid.', accept:['hablo español porque vivo en madrid','hablo espanol porque vivo en madrid'], key:'Hablo español porque vivo en Madrid.' },
-      { q:'I am well but I am hungry.', accept:['estoy bien pero tengo hambre'], key:'Estoy bien pero tengo hambre.' },
-    ],
-    passThreshold: { maxWrongVerbs:2, maxWrongConjugations:2 },
-  },
-  {
-    id: 'A.1.1', name: 'A.1.1 — Expansion', color: 'a11',
-    simpleVerbs: [
-      { verb:'ser', closed:[
-        { q:'Are you from Germany?', accept:['eres de alemania','tu eres de alemania','tú eres de alemania'], key:'¿Eres de Alemania?' },
-        { q:'Are you pretty/handsome?', accept:['eres bonita','eres bonito','eres guapo','eres guapa','tu eres bonita','tu eres bonito','tú eres bonita','tú eres bonito'], key:'¿Eres bonito/a?' },
-      ], open:[
-        { q:'What are you like?', accept:['como eres','como eres tu','como eres tú'], key:'¿Cómo eres?' },
-      ]},
-      { verb:'estar', closed:[
-        { q:'Are you feeling bad?', accept:['estas mal','estás mal','tu estas mal','tú estás mal'], key:'¿Estás mal?' },
-      ], open:[
-        { q:'How are you today?', accept:['como estas hoy','como estás hoy','cómo estás hoy'], key:'¿Cómo estás hoy?' },
-      ]},
-      { verb:'tener', closed:[
-        { q:'Are you 25 years old?', accept:['tienes 25 años','tienes 25 anos','tienes veinticinco años','tu tienes 25 años','tú tienes 25 años'], key:'¿Tienes 25 años?' },
-      ], open:[
-        { q:'How old are you?', accept:['cuantos años tienes','cuantos anos tienes','cuántos años tienes'], key:'¿Cuántos años tienes?' },
-      ]},
-      { verb:'llamarse', closed:[
-        { q:'Is your name María?', accept:['te llamas maría','te llamas maria','tu te llamas maría','tu te llamas maria','tú te llamas maría'], key:'¿Te llamas María?' },
-      ], open:[
-        { q:'What is your name?', accept:['como te llamas','cómo te llamas','como te llamas tu','cómo te llamas tú'], key:'¿Cómo te llamas?' },
-      ]},
-      { verb:'gustar', closed:[
-        { q:'Do you like Spanish?', accept:['te gusta el español','te gusta el espanol','a ti te gusta el español'], key:'¿Te gusta el español?' },
-      ], open:[
-        { q:'What do you like?', accept:['que te gusta','qué te gusta'], key:'¿Qué te gusta?' },
-      ]},
-      { verb:'ir', closed:[
-        { q:'Do you go to school?', accept:['vas a la escuela','tu vas a la escuela','tú vas a la escuela'], key:'¿Vas a la escuela?' },
-      ], open:[
-        { q:'Where are you going?', accept:['adonde vas','adónde vas','a donde vas','a dónde vas'], key:'¿Adónde vas?' },
-      ]},
-      { verb:'hablar', closed:[
-        { q:'Do you speak French?', accept:['hablas francés','hablas frances','tu hablas francés','tú hablas francés','tu hablas frances'], key:'¿Hablas francés?' },
-      ], open:[
-        { q:'What languages do you speak?', accept:['que idiomas hablas','qué idiomas hablas'], key:'¿Qué idiomas hablas?' },
-      ]},
-      { verb:'vivir', closed:[
-        { q:'Do you live in Hamburg?', accept:['vives en hamburgo','tu vives en hamburgo','tú vives en hamburgo'], key:'¿Vives en Hamburgo?' },
-      ], open:[
-        { q:'Where do you live?', accept:['donde vives','dónde vives','donde vives tu','dónde vives tú'], key:'¿Dónde vives?' },
-      ]},
-    ],
-    complexPrompts: [
-      { q:'My name is Ana but I like the name María.', accept:['me llamo ana pero me gusta el nombre maría','me llamo ana pero me gusta el nombre maria'], key:'Me llamo Ana pero me gusta el nombre María.' },
-      { q:'I go to school because I like to study.', accept:['voy a la escuela porque me gusta estudiar'], key:'Voy a la escuela porque me gusta estudiar.' },
-      { q:"I speak English but I don't speak French.", accept:['hablo inglés pero no hablo francés','hablo ingles pero no hablo frances','hablo inglés pero no hablo frances','hablo ingles pero no hablo francés'], key:'Hablo inglés pero no hablo francés.' },
-    ],
-    passThreshold: { maxWrongVerbs:2, maxWrongConjugations:2 },
-  },
-  {
-    id: 'A.1.2', name: 'A.1.2 — Consolidation', color: 'a12',
-    simpleVerbs: [
-      { verb:'ser', closed:[
-        { q:'Are you a student?', accept:['eres estudiante','tu eres estudiante','tú eres estudiante'], key:'¿Eres estudiante?' },
-        { q:'Are you nice/friendly?', accept:['eres simpático','eres simpática','eres simpatico','eres simpatica','tu eres simpático','tú eres simpático'], key:'¿Eres simpático/a?' },
-      ], open:[
-        { q:'Who are you?', accept:['quien eres','quién eres','quien eres tu','quién eres tú'], key:'¿Quién eres?' },
-      ]},
-      { verb:'estar', closed:[
-        { q:'Are you tired?', accept:['estas cansado','estas cansada','estás cansado','estás cansada','tu estas cansado','tú estás cansado','tú estás cansada'], key:'¿Estás cansado/a?' },
-        { q:'Are you happy?', accept:['estas contento','estas contenta','estás contento','estás contenta','estas feliz','estás feliz'], key:'¿Estás contento/a?' },
-      ], open:[
-        { q:'How are you feeling?', accept:['como estas','como estás','cómo estás','como te sientes','cómo te sientes'], key:'¿Cómo estás?' },
-      ]},
-      { verb:'tener', closed:[
-        { q:'Do you have pets?', accept:['tienes mascotas','tu tienes mascotas','tú tienes mascotas'], key:'¿Tienes mascotas?' },
-      ], open:[
-        { q:'What do you have in your backpack?', accept:['que tienes en tu mochila','qué tienes en tu mochila'], key:'¿Qué tienes en tu mochila?' },
-      ]},
-      { verb:'llamarse', closed:[
-        { q:'Is your name Juan?', accept:['te llamas juan','tu te llamas juan','tú te llamas juan'], key:'¿Te llamas Juan?' },
-      ], open:[
-        { q:'What is your name?', accept:['como te llamas','cómo te llamas'], key:'¿Cómo te llamas?' },
-      ]},
-      { verb:'gustar', closed:[
-        { q:'Do you like music?', accept:['te gusta la música','te gusta la musica','a ti te gusta la música'], key:'¿Te gusta la música?' },
-      ], open:[
-        { q:'What do you like to do?', accept:['que te gusta hacer','qué te gusta hacer'], key:'¿Qué te gusta hacer?' },
-      ]},
-      { verb:'ir', closed:[
-        { q:'Do you go to the park?', accept:['vas al parque','tu vas al parque','tú vas al parque'], key:'¿Vas al parque?' },
-      ], open:[
-        { q:'Where do you go on weekends?', accept:['adonde vas los fines de semana','adónde vas los fines de semana','a donde vas los fines de semana','donde vas los fines de semana','dónde vas los fines de semana'], key:'¿Adónde vas los fines de semana?' },
-      ]},
-      { verb:'querer', closed:[
-        { q:'Do you want to learn Spanish?', accept:['quieres aprender español','quieres aprender espanol','tu quieres aprender español','tú quieres aprender español'], key:'¿Quieres aprender español?' },
-      ], open:[
-        { q:'What do you want to do?', accept:['que quieres hacer','qué quieres hacer'], key:'¿Qué quieres hacer?' },
-      ]},
-      { verb:'poder', closed:[
-        { q:'Can you speak Spanish?', accept:['puedes hablar español','puedes hablar espanol','tu puedes hablar español','tú puedes hablar español'], key:'¿Puedes hablar español?' },
-      ], open:[
-        { q:'What can you do?', accept:['que puedes hacer','qué puedes hacer'], key:'¿Qué puedes hacer?' },
-      ]},
-      { verb:'trabajar', closed:[
-        { q:'Do you work?', accept:['trabajas','tu trabajas','tú trabajas'], key:'¿Trabajas?' },
-      ], open:[
-        { q:'Where do you work?', accept:['donde trabajas','dónde trabajas','donde trabajas tu','dónde trabajas tú'], key:'¿Dónde trabajas?' },
-      ]},
-      { verb:'estudiar', closed:[
-        { q:'Do you study Spanish?', accept:['estudias español','estudias espanol','tu estudias español','tú estudias español'], key:'¿Estudias español?' },
-      ], open:[
-        { q:'What do you study?', accept:['que estudias','qué estudias'], key:'¿Qué estudias?' },
-      ]},
-    ],
-    complexPrompts: [
-      { q:'I want to learn Spanish because I like the culture.', accept:['quiero aprender español porque me gusta la cultura','quiero aprender espanol porque me gusta la cultura'], key:'Quiero aprender español porque me gusta la cultura.' },
-      { q:"I can speak English but I can't speak French.", accept:['puedo hablar inglés pero no puedo hablar francés','puedo hablar ingles pero no puedo hablar frances','puedo hablar inglés pero no puedo hablar frances','puedo hablar ingles pero no puedo hablar francés'], key:'Puedo hablar inglés pero no puedo hablar francés.' },
-      { q:'I work in an office and I also study Spanish.', accept:['trabajo en una oficina y también estudio español','trabajo en una oficina y tambien estudio español','trabajo en una oficina y también estudio espanol','trabajo en una oficina y tambien estudio espanol'], key:'Trabajo en una oficina y también estudio español.' },
-    ],
-    passThreshold: { maxWrongVerbs:2, maxWrongConjugations:2 },
-  },
+const DEFAULT_LEVELS=[
+{id:'A.1.0',name:'A.1.0 — Identity (yo / tú)',desc:'First and second person singular. Basic identity verbs.',topicBased:false,
+verbs:[
+{verb:'ser',items:[
+{en:'Are you from Madrid?',accept:['eres de madrid'],key:'¿Eres de Madrid?',t:'q'},
+{en:'Are you tall?',accept:['eres alto','eres alta'],key:'¿Eres alto/a?',t:'q'},
+{en:'I am intelligent.',accept:['soy inteligente'],key:'Soy inteligente.',t:'s'},
+{en:'I am from Spain.',accept:['soy de españa','soy de espana'],key:'Soy de España.',t:'s'},
+{en:'Where are you from?',accept:['de donde eres'],key:'¿De dónde eres?',t:'q'},
+]},
+{verb:'estar',items:[
+{en:'Are you well?',accept:['estas bien','estás bien'],key:'¿Estás bien?',t:'q'},
+{en:'I am well.',accept:['estoy bien'],key:'Estoy bien.',t:'s'},
+{en:'How are you?',accept:['como estas','como estás'],key:'¿Cómo estás?',t:'q'},
+{en:"How's it going?",accept:['que tal'],key:'¿Qué tal?',t:'q'},
+]},
+{verb:'tener',items:[
+{en:'Do you have siblings?',accept:['tienes hermanos'],key:'¿Tienes hermanos?',t:'q'},
+{en:'Are you 20 years old?',accept:['tienes 20 años','tienes 20 anos','tienes veinte años'],key:'¿Tienes 20 años?',t:'q'},
+{en:'I have two brothers.',accept:['tengo dos hermanos'],key:'Tengo dos hermanos.',t:'s'},
+{en:'How old are you?',accept:['cuantos años tienes','cuántos años tienes'],key:'¿Cuántos años tienes?',t:'q'},
+]},
+{verb:'hablar',items:[
+{en:'Do you speak Spanish?',accept:['hablas español','hablas espanol'],key:'¿Hablas español?',t:'q'},
+{en:'I speak English.',accept:['hablo inglés','hablo ingles'],key:'Hablo inglés.',t:'s'},
+{en:'What languages do you speak?',accept:['que idiomas hablas','qué idiomas hablas'],key:'¿Qué idiomas hablas?',t:'q'},
+]},
+{verb:'vivir',items:[
+{en:'Do you live in Spain?',accept:['vives en españa','vives en espana'],key:'¿Vives en España?',t:'q'},
+{en:'I live in Germany.',accept:['vivo en alemania'],key:'Vivo en Alemania.',t:'s'},
+{en:'Where do you live?',accept:['donde vives','dónde vives'],key:'¿Dónde vives?',t:'q'},
+]},
+],complex:[
+{en:'I am from Spain but I live in Germany.',accept:['soy de españa pero vivo en alemania','soy de espana pero vivo en alemania'],key:'Soy de España pero vivo en Alemania.',t:'s'},
+{en:'I speak Spanish because I live in Madrid.',accept:['hablo español porque vivo en madrid','hablo espanol porque vivo en madrid'],key:'Hablo español porque vivo en Madrid.',t:'s'},
+{en:'I am well but I am hungry.',accept:['estoy bien pero tengo hambre'],key:'Estoy bien pero tengo hambre.',t:'s'},
+]},
+{id:'A.1.1',name:'A.1.1 — Expansion (yo / tú)',desc:'Adds llamarse, gustar, ir.',topicBased:false,
+verbs:[
+{verb:'llamarse',items:[
+{en:'Is your name María?',accept:['te llamas maría','te llamas maria'],key:'¿Te llamas María?',t:'q'},
+{en:'My name is Ana.',accept:['me llamo ana'],key:'Me llamo Ana.',t:'s'},
+{en:'What is your name?',accept:['como te llamas','cómo te llamas'],key:'¿Cómo te llamas?',t:'q'},
+]},
+{verb:'gustar',items:[
+{en:'Do you like Spanish?',accept:['te gusta el español','te gusta el espanol'],key:'¿Te gusta el español?',t:'q'},
+{en:'I like music.',accept:['me gusta la música','me gusta la musica'],key:'Me gusta la música.',t:'s'},
+{en:'I like books.',accept:['me gustan los libros'],key:'Me gustan los libros.',t:'s'},
+{en:'What do you like?',accept:['que te gusta','qué te gusta'],key:'¿Qué te gusta?',t:'q'},
+]},
+{verb:'ir',items:[
+{en:'Do you go to school?',accept:['vas a la escuela','vas al colegio'],key:'¿Vas a la escuela?',t:'q'},
+{en:'I go home.',accept:['voy a casa'],key:'Voy a casa.',t:'s'},
+{en:'Where are you going?',accept:['adonde vas','adónde vas','a donde vas'],key:'¿Adónde vas?',t:'q'},
+]},
+{verb:'estar',items:[
+{en:'Are you feeling bad?',accept:['estas mal','estás mal'],key:'¿Estás mal?',t:'q'},
+{en:'I am at home.',accept:['estoy en casa'],key:'Estoy en casa.',t:'s'},
+]},
+{verb:'ser',items:[
+{en:'I am friendly.',accept:['soy amable','soy simpático','soy simpática','soy simpatico','soy simpatica'],key:'Soy amable.',t:'s'},
+]},
+{verb:'hablar',items:[
+{en:'Do you speak French?',accept:['hablas francés','hablas frances'],key:'¿Hablas francés?',t:'q'},
+{en:'I speak two languages.',accept:['hablo dos idiomas'],key:'Hablo dos idiomas.',t:'s'},
+]},
+{verb:'tener',items:[
+{en:'I have a big family.',accept:['tengo una familia grande'],key:'Tengo una familia grande.',t:'s'},
+]},
+],complex:[
+{en:"I like music but I don't like sport.",accept:['me gusta la música pero no me gusta el deporte','me gusta la musica pero no me gusta el deporte'],key:'Me gusta la música pero no me gusta el deporte.',t:'s'},
+{en:'I go to school because I like to study.',accept:['voy a la escuela porque me gusta estudiar','voy al colegio porque me gusta estudiar'],key:'Voy a la escuela porque me gusta estudiar.',t:'s'},
+{en:"I speak English but I don't speak French.",accept:['hablo inglés pero no hablo francés','hablo ingles pero no hablo frances'],key:'Hablo inglés pero no hablo francés.',t:'s'},
+{en:'My name is Ana and I am friendly.',accept:['me llamo ana y soy amable','me llamo ana y soy simpática','me llamo ana y soy simpatica'],key:'Me llamo Ana y soy amable.',t:'s'},
+]},
+{id:'A.1.2',name:'A.1.2 — Topics (yo / tú)',desc:'Topic-based. Must pass at least 4 topics.',topicBased:true,topicsNeeded:4,
+topics:[
+{name:'Food & drinks',verbs:[
+{verb:'comer',items:[{en:'Do you eat meat?',accept:['comes carne'],key:'¿Comes carne?',t:'q'},{en:'I eat vegetables.',accept:['como verduras'],key:'Como verduras.',t:'s'},{en:'What do you eat?',accept:['que comes','qué comes'],key:'¿Qué comes?',t:'q'}]},
+{verb:'beber',items:[{en:'Do you drink water every day?',accept:['bebes agua todos los días','bebes agua todos los dias'],key:'¿Bebes agua todos los días?',t:'q'},{en:'I drink juice.',accept:['bebo jugo','bebo zumo'],key:'Bebo jugo / zumo.',t:'s'}]},
+]},
+{name:'Family & friends',verbs:[
+{verb:'tener',items:[{en:'Do you have brothers or sisters?',accept:['tienes hermanos'],key:'¿Tienes hermanos?',t:'q'},{en:'I have a big family.',accept:['tengo una familia grande'],key:'Tengo una familia grande.',t:'s'}]},
+{verb:'ser',items:[{en:'My mum is kind and intelligent.',accept:['mi madre es amable e inteligente','mi mama es amable e inteligente'],key:'Mi madre es amable e inteligente.',t:'s'}]},
+]},
+{name:'School',verbs:[
+{verb:'estudiar',items:[{en:'Do you study English at school?',accept:['estudias inglés en el colegio','estudias ingles en el colegio','estudias inglés en la escuela'],key:'¿Estudias inglés en el colegio?',t:'q'},{en:'I study Spanish because it is interesting.',accept:['estudio español porque es interesante','estudio espanol porque es interesante'],key:'Estudio español porque es interesante.',t:'s'}]},
+{verb:'gustar',items:[{en:'Do you like school?',accept:['te gusta el colegio','te gusta la escuela'],key:'¿Te gusta el colegio?',t:'q'},{en:'I like science because it is fun.',accept:['me gustan las ciencias porque son divertidas','me gusta la ciencia porque es divertida'],key:'Me gustan las ciencias porque son divertidas.',t:'s'}]},
+]},
+{name:'My neighbourhood',verbs:[
+{verb:'vivir',items:[{en:'Do you live in a big neighbourhood?',accept:['vives en un barrio grande'],key:'¿Vives en un barrio grande?',t:'q'},{en:'I live in a small town.',accept:['vivo en un pueblo pequeño','vivo en un pueblo pequeno'],key:'Vivo en un pueblo pequeño.',t:'s'}]},
+{verb:'haber',items:[{en:'Is there a park in your neighbourhood?',accept:['hay un parque en tu barrio'],key:'¿Hay un parque en tu barrio?',t:'q'},{en:'There is a school and a shop.',accept:['hay un colegio y una tienda','hay una escuela y una tienda'],key:'Hay un colegio y una tienda.',t:'s'}]},
+]},
+{name:'Clothes',verbs:[
+{verb:'llevar',items:[{en:'What are you wearing?',accept:['que llevas','qué llevas'],key:'¿Qué llevas?',t:'q'},{en:'I am wearing a red shirt.',accept:['llevo una camisa roja','llevo una camiseta roja'],key:'Llevo una camisa roja.',t:'s'}]},
+{verb:'gustar',items:[{en:'Do you like your clothes?',accept:['te gusta tu ropa'],key:'¿Te gusta tu ropa?',t:'q'},{en:'I like blue trousers.',accept:['me gustan los pantalones azules'],key:'Me gustan los pantalones azules.',t:'s'}]},
+]},
+{name:'Free time',verbs:[
+{verb:'jugar',items:[{en:'Do you play football?',accept:['juegas al fútbol','juegas al futbol','juegas fútbol'],key:'¿Juegas al fútbol?',t:'q'},{en:'I play with my friends.',accept:['juego con mis amigos'],key:'Juego con mis amigos.',t:'s'}]},
+{verb:'hacer',items:[{en:'What do you do on weekends?',accept:['que haces los fines de semana','qué haces los fines de semana'],key:'¿Qué haces los fines de semana?',t:'q'},{en:'I do sport.',accept:['hago deporte'],key:'Hago deporte.',t:'s'}]},
+]},
+{name:'Daily routines',verbs:[
+{verb:'levantarse',items:[{en:'What time do you get up?',accept:['a que hora te levantas','a qué hora te levantas'],key:'¿A qué hora te levantas?',t:'q'},{en:'I get up at seven.',accept:['me levanto a las siete'],key:'Me levanto a las siete.',t:'s'}]},
+{verb:'comer',items:[{en:'I eat at two o\'clock.',accept:['como a las dos'],key:'Como a las dos.',t:'s'}]},
+]},
+{name:'Travel',verbs:[
+{verb:'viajar',items:[{en:'Do you travel in summer?',accept:['viajas en verano'],key:'¿Viajas en verano?',t:'q'},{en:'I travel with my family.',accept:['viajo con mi familia'],key:'Viajo con mi familia.',t:'s'}]},
+{verb:'ver',items:[{en:'I see the beach.',accept:['veo la playa'],key:'Veo la playa.',t:'s'}]},
+]},
+]},
+{id:'A.1.3',name:'A.1.3 — All persons',desc:'él/ella, nosotros, vosotros/ustedes, ellos/ellas.',topicBased:false,
+verbs:[
+{verb:'ser',items:[
+{en:'She is intelligent and friendly.',accept:['ella es inteligente y simpática','ella es inteligente y simpatica','es inteligente y simpática','es inteligente y amable'],key:'(Ella) es inteligente y simpática.',t:'s'},
+{en:'We are from Madrid.',accept:['somos de madrid','nosotros somos de madrid'],key:'Somos de Madrid.',t:'s'},
+{en:'They are tall.',accept:['son altos','son altas','ellos son altos','ellas son altas'],key:'Son altos/as.',t:'s'},
+{en:'Is he friendly?',accept:['es simpático','es simpatico','es amable'],key:'¿Es simpático?',t:'q'},
+]},
+{verb:'tener',items:[
+{en:'She has a brother.',accept:['tiene un hermano','ella tiene un hermano'],key:'Tiene un hermano.',t:'s'},
+{en:'We have a big house.',accept:['tenemos una casa grande','nosotros tenemos una casa grande'],key:'Tenemos una casa grande.',t:'s'},
+{en:'Do they have pets?',accept:['tienen mascotas','ellos tienen mascotas'],key:'¿Tienen mascotas?',t:'q'},
+]},
+{verb:'gustar',items:[
+{en:'She likes music.',accept:['le gusta la música','le gusta la musica','a ella le gusta la música'],key:'Le gusta la música.',t:'s'},
+{en:'We like sport.',accept:['nos gusta el deporte','a nosotros nos gusta el deporte'],key:'Nos gusta el deporte.',t:'s'},
+{en:'They like parties.',accept:['les gustan las fiestas','a ellos les gustan las fiestas'],key:'Les gustan las fiestas.',t:'s'},
+]},
+{verb:'hablar',items:[
+{en:'He speaks Spanish.',accept:['habla español','habla espanol'],key:'Habla español.',t:'s'},
+{en:'We speak English.',accept:['hablamos inglés','hablamos ingles','nosotros hablamos inglés'],key:'Hablamos inglés.',t:'s'},
+{en:'Do they speak French?',accept:['hablan francés','hablan frances'],key:'¿Hablan francés?',t:'q'},
+]},
+{verb:'vivir',items:[
+{en:'She lives in Madrid.',accept:['vive en madrid','ella vive en madrid'],key:'Vive en Madrid.',t:'s'},
+{en:'We live in Germany.',accept:['vivimos en alemania','nosotros vivimos en alemania'],key:'Vivimos en Alemania.',t:'s'},
+]},
+{verb:'comer',items:[
+{en:'We eat vegetables.',accept:['comemos verduras','nosotros comemos verduras'],key:'Comemos verduras.',t:'s'},
+{en:'They eat meat.',accept:['comen carne','ellos comen carne'],key:'Comen carne.',t:'s'},
+]},
+],complex:[
+{en:'She is intelligent but not tall.',accept:['es inteligente pero no es alta','ella es inteligente pero no es alta'],key:'Es inteligente pero no es alta.',t:'s'},
+{en:'We like music because it is fun.',accept:['nos gusta la música porque es divertida','nos gusta la musica porque es divertida'],key:'Nos gusta la música porque es divertida.',t:'s'},
+{en:'They have a house and a garden.',accept:['tienen una casa y un jardín','tienen una casa y un jardin'],key:'Tienen una casa y un jardín.',t:'s'},
+]},
+{id:'A.1.4',name:'A.1.4 — Expanded vocabulary',desc:'Expanded adjectives: estar (feelings), ser (personality), tener (body), hacer.',topicBased:false,
+verbs:[
+{verb:'estar',items:[
+{en:'Are you happy or sad?',accept:['estas contento o triste','estás contento o triste','estas contenta o triste'],key:'¿Estás contento/a o triste?',t:'q'},
+{en:'I am tired.',accept:['estoy cansado','estoy cansada'],key:'Estoy cansado/a.',t:'s'},
+{en:'She is nervous but calm.',accept:['esta nerviosa pero tranquila','está nerviosa pero tranquila','ella está nerviosa pero tranquila'],key:'Está nerviosa pero tranquila.',t:'s'},
+{en:'We are busy.',accept:['estamos ocupados','estamos ocupadas','nosotros estamos ocupados'],key:'Estamos ocupados/as.',t:'s'},
+{en:'They are ill.',accept:['estan enfermos','están enfermos','están enfermas'],key:'Están enfermos/as.',t:'s'},
+{en:'I am not sad.',accept:['no estoy triste'],key:'No estoy triste.',t:'s'},
+]},
+{verb:'ser',items:[
+{en:'Is he shy or hardworking?',accept:['es tímido o trabajador','es timido o trabajador'],key:'¿Es tímido o trabajador?',t:'q'},
+{en:'I am hardworking but a bit lazy.',accept:['soy trabajador pero un poco perezoso','soy trabajadora pero un poco perezosa'],key:'Soy trabajador/a pero un poco perezoso/a.',t:'s'},
+{en:'She is generous and funny.',accept:['es generosa y graciosa','ella es generosa y graciosa'],key:'Es generosa y graciosa.',t:'s'},
+{en:'I am not lazy.',accept:['no soy perezoso','no soy perezosa'],key:'No soy perezoso/a.',t:'s'},
+]},
+{verb:'tener',items:[
+{en:'Does she have a pet?',accept:['tiene una mascota','ella tiene una mascota','tiene mascota'],key:'¿Tiene una mascota?',t:'q'},
+{en:'I have blond hair.',accept:['tengo el pelo rubio','tengo pelo rubio'],key:'Tengo el pelo rubio.',t:'s'},
+{en:'He has green eyes.',accept:['tiene los ojos verdes','tiene ojos verdes'],key:'Tiene los ojos verdes.',t:'s'},
+{en:'We have a dog and a cat.',accept:['tenemos un perro y un gato','nosotros tenemos un perro y un gato'],key:'Tenemos un perro y un gato.',t:'s'},
+]},
+{verb:'hacer',items:[
+{en:'What do you do on weekends?',accept:['que haces los fines de semana','qué haces los fines de semana'],key:'¿Qué haces los fines de semana?',t:'q'},
+{en:'I do sport every day.',accept:['hago deporte todos los días','hago deporte todos los dias'],key:'Hago deporte todos los días.',t:'s'},
+{en:'She does homework.',accept:['hace los deberes','ella hace los deberes','hace deberes'],key:'Hace los deberes.',t:'s'},
+{en:'We do exercise.',accept:['hacemos ejercicio','nosotros hacemos ejercicio'],key:'Hacemos ejercicio.',t:'s'},
+]},
+],complex:[
+{en:'I am tired because I am busy.',accept:['estoy cansado porque estoy ocupado','estoy cansada porque estoy ocupada'],key:'Estoy cansado/a porque estoy ocupado/a.',t:'s'},
+{en:'She is generous but he is lazy.',accept:['ella es generosa pero él es perezoso','ella es generosa pero el es perezoso'],key:'Ella es generosa pero él es perezoso.',t:'s'},
+{en:'We have a dog and we also have a cat.',accept:['tenemos un perro y también tenemos un gato','tenemos un perro y tambien tenemos un gato'],key:'Tenemos un perro y también tenemos un gato.',t:'s'},
+]},
 ];
 
-// Load custom sentences from localStorage if saved
-function loadCustomLevels() {
-  try {
-    const saved = localStorage.getItem('nivelsat_levels');
-    if (saved) LEVELS = JSON.parse(saved);
-  } catch(e) {}
-}
-function saveLevels() { localStorage.setItem('nivelsat_levels', JSON.stringify(LEVELS)); }
-loadCustomLevels();
+// Load/save levels
+let LEVELS=JSON.parse(JSON.stringify(DEFAULT_LEVELS));
+function loadLevels(){try{const s=localStorage.getItem('ns_levels');if(s)LEVELS=JSON.parse(s)}catch(e){}}
+function saveLevels(){localStorage.setItem('ns_levels',JSON.stringify(LEVELS))}
+loadLevels();
 
 // ════════════════════════════════════════════════
 // ADMIN: SENTENCE TABLE
 // ════════════════════════════════════════════════
-function flattenSentences() {
-  const rows = [];
-  LEVELS.forEach((lvl, li) => {
-    lvl.simpleVerbs.forEach(v => {
-      ['closed','open'].forEach(type => {
-        v[type].forEach((s, si) => {
-          rows.push({ level:lvl.id, levelIdx:li, verb:v.verb, type, q:s.q, accept:s.accept, key:s.key, ref:s });
-        });
-      });
-    });
-    lvl.complexPrompts.forEach((s, si) => {
-      rows.push({ level:lvl.id, levelIdx:li, verb:'complex', type:'complex', q:s.q, accept:s.accept, key:s.key, ref:s });
-    });
+function flatSentences(){const r=[];LEVELS.forEach(l=>{if(l.topicBased){(l.topics||[]).forEach(tp=>tp.verbs.forEach(v=>v.items.forEach(s=>r.push({lvl:l.id,verb:v.verb,type:s.t==='q'?'question':'statement',topic:tp.name,en:s.en,accept:s.accept,key:s.key,ref:s}))));}else{(l.verbs||[]).forEach(v=>v.items.forEach(s=>r.push({lvl:l.id,verb:v.verb,type:s.t==='q'?'question':'statement',en:s.en,accept:s.accept,key:s.key,ref:s})));(l.complex||[]).forEach(s=>r.push({lvl:l.id,verb:'complex',type:'complex',en:s.en,accept:s.accept,key:s.key,ref:s}));}});return r}
+
+function renderSentences(){
+  const q=norm($('sSearch')?.value||'');
+  let rows=flatSentences();
+  if(q)rows=rows.filter(r=>norm(r.en).includes(q)||norm(r.key).includes(q)||norm(r.verb).includes(q));
+  let h=`<table class="adm-tbl"><tr><th>Level</th><th>Verb</th><th>Type</th><th>English</th><th>Correct Spanish</th><th>Accepted</th><th></th></tr>`;
+  rows.forEach(r=>{h+=`<tr><td><span class="adm-badge">${r.lvl}</span></td><td>${r.verb}</td><td>${r.type}${r.topic?' · '+r.topic:''}</td><td>${r.en}</td><td style="color:var(--aa);font-weight:600">${r.key}</td><td><div class="accept-list">${r.accept.map(a=>`<span class="accept-item">${a}</span>`).join('')}</div></td><td><button class="adm-btn adm-btn-d" style="font-size:.7rem;padding:3px 7px" onclick="delSentence('${r.lvl}','${r.verb}','${encodeURIComponent(r.en)}')">Del</button></td></tr>`});
+  h+='</table>';
+  $('sentenceTbl').innerHTML=h;
+}
+
+function showAddSentence(){
+  $('addSentenceBox').innerHTML=`<div class="adm-form">
+    <label>Level</label><select id="as_lvl">${LEVELS.map(l=>`<option value="${l.id}">${l.name}</option>`).join('')}</select>
+    <label>Verb</label><input id="as_verb" placeholder="e.g. ser, estar, complex">
+    <label>Type</label><select id="as_type"><option value="q">Question</option><option value="s">Statement</option></select>
+    <label>Topic (only for topic-based levels)</label><input id="as_topic" placeholder="e.g. Food & drinks (leave empty if not topic-based)">
+    <label>English sentence</label><input id="as_en" placeholder="e.g. Are you from Madrid?">
+    <label>Correct Spanish (display)</label><input id="as_key" placeholder="e.g. ¿Eres de Madrid?">
+    <label>Accepted translations (one per line)</label><textarea id="as_accept" placeholder="eres de madrid\ntu eres de madrid"></textarea>
+    <div class="adm-form-row"><button class="adm-btn adm-btn-p" onclick="addSentence()">Add</button><button class="adm-btn adm-btn-g" onclick="$('addSentenceBox').innerHTML=''">Cancel</button></div>
+  </div>`;
+}
+
+function addSentence(){
+  const lid=$('as_lvl').value,verb=$('as_verb').value.trim().toLowerCase(),type=$('as_type').value;
+  const topic=$('as_topic').value.trim(),en=$('as_en').value.trim(),key=$('as_key').value.trim();
+  const accept=$('as_accept').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!verb||!en||!key||!accept.length){alert('Fill all fields');return}
+  const lvl=LEVELS.find(l=>l.id===lid);if(!lvl)return;
+  const item={en,accept,key,t:type};
+  if(verb==='complex'){if(!lvl.complex)lvl.complex=[];lvl.complex.push(item)}
+  else if(lvl.topicBased){
+    let tp=(lvl.topics||[]).find(t=>t.name===topic);
+    if(!tp){tp={name:topic||'New topic',verbs:[]};lvl.topics.push(tp)}
+    let vb=tp.verbs.find(v=>v.verb===verb);
+    if(!vb){vb={verb,items:[]};tp.verbs.push(vb)}
+    vb.items.push(item);
+  }else{
+    let vb=(lvl.verbs||[]).find(v=>v.verb===verb);
+    if(!vb){vb={verb,items:[]};lvl.verbs.push(vb)}
+    vb.items.push(item);
+  }
+  saveLevels();$('addSentenceBox').innerHTML='';renderSentences();
+}
+
+function delSentence(lid,verb,enEnc){
+  if(!confirm('Delete this sentence?'))return;
+  const en=decodeURIComponent(enEnc),lvl=LEVELS.find(l=>l.id===lid);if(!lvl)return;
+  if(verb==='complex'){lvl.complex=(lvl.complex||[]).filter(s=>s.en!==en)}
+  else if(lvl.topicBased){(lvl.topics||[]).forEach(tp=>tp.verbs.forEach(v=>{v.items=v.items.filter(s=>s.en!==en)}))}
+  else{(lvl.verbs||[]).forEach(v=>{v.items=v.items.filter(s=>s.en!==en)})}
+  saveLevels();renderSentences();
+}
+
+// ════════════════════════════════════════════════
+// ADMIN: LEVELS MANAGER
+// ════════════════════════════════════════════════
+function renderLevels(){
+  let h='';
+  LEVELS.forEach((l,i)=>{
+    const sCount=l.topicBased?(l.topics||[]).reduce((a,t)=>a+t.verbs.reduce((b,v)=>b+v.items.length,0),0):(l.verbs||[]).reduce((a,v)=>a+v.items.length,0)+(l.complex||[]).length;
+    h+=`<div class="res-card">
+      <div class="res-hdr"><div><div class="res-name">${l.name}</div><div class="res-date">${l.id} · ${l.topicBased?'Topic-based ('+((l.topics||[]).length)+' topics)':'Verb-based'} · ${sCount} sentences</div></div>
+      <div><button class="adm-btn adm-btn-d" style="font-size:.7rem" onclick="delLevel(${i})">Delete Level</button></div></div>
+      <div style="font-size:.8rem;color:#aaa">${l.desc||''}</div>
+    </div>`;
   });
-  return rows;
+  $('levelsList').innerHTML=h;
 }
 
-function renderSentenceTable() {
-  const search = normalize($('sentenceSearch')?.value || '');
-  let rows = flattenSentences();
-  if (search) rows = rows.filter(r => normalize(r.q).includes(search) || normalize(r.key).includes(search) || normalize(r.verb).includes(search));
-
-  const badgeClass = lvl => lvl === 'A.1.0' ? 'lvl0' : lvl === 'A.1.1' ? 'lvl1' : 'lvl2';
-
-  let html = `<table class="admin-table">
-    <tr><th>Level</th><th>Verb</th><th>Type</th><th>English</th><th>Correct Spanish</th><th>Accepted Variants</th><th>Actions</th></tr>`;
-
-  for (const r of rows) {
-    html += `<tr>
-      <td><span class="admin-badge ${badgeClass(r.level)}">${r.level}</span></td>
-      <td>${r.verb}</td>
-      <td>${r.type}</td>
-      <td>${r.q}</td>
-      <td style="color:var(--admin-accent);font-weight:600">${r.key}</td>
-      <td><div class="accept-list">${r.accept.map(a => `<span class="accept-item">${a}</span>`).join('')}</div></td>
-      <td>
-        <button class="admin-btn admin-btn-ghost" style="font-size:0.72rem;padding:4px 8px;" onclick="editSentence('${r.level}','${r.verb}','${r.type}','${encodeURIComponent(r.q)}')">Edit</button>
-        <button class="admin-btn admin-btn-danger" style="font-size:0.72rem;padding:4px 8px;margin-top:4px;" onclick="deleteSentence('${r.level}','${r.verb}','${r.type}','${encodeURIComponent(r.q)}')">Del</button>
-      </td>
-    </tr>`;
-  }
-  html += '</table>';
-  $('sentenceTableContainer').innerHTML = html;
+function showAddLevel(){
+  $('addLevelBox').innerHTML=`<div class="adm-form">
+    <label>Level ID</label><input id="al_id" placeholder="e.g. A.1.5">
+    <label>Level Name</label><input id="al_name" placeholder="e.g. A.1.5 — Past tense">
+    <label>Description</label><input id="al_desc" placeholder="e.g. Introduction to pretérito indefinido">
+    <label>Type</label><select id="al_type"><option value="verb">Verb-based</option><option value="topic">Topic-based</option></select>
+    <label>Topics needed to pass (topic-based only)</label><input id="al_topics" type="number" value="4" min="1">
+    <div class="adm-form-row"><button class="adm-btn adm-btn-p" onclick="addLevel()">Add Level</button><button class="adm-btn adm-btn-g" onclick="$('addLevelBox').innerHTML=''">Cancel</button></div>
+  </div>`;
 }
 
-function showAddForm(prefill) {
-  const p = prefill || {};
-  $('addFormContainer').innerHTML = `
-    <div class="admin-form">
-      <label>Level</label>
-      <select id="af_level">${LEVELS.map(l => `<option value="${l.id}" ${p.level===l.id?'selected':''}>${l.name}</option>`).join('')}</select>
-      <label>Verb</label>
-      <input id="af_verb" value="${p.verb||''}" placeholder="e.g. ser, estar, complex">
-      <label>Type</label>
-      <select id="af_type">
-        <option value="closed" ${p.type==='closed'?'selected':''}>Closed</option>
-        <option value="open" ${p.type==='open'?'selected':''}>Open</option>
-        <option value="complex" ${p.type==='complex'?'selected':''}>Complex</option>
-      </select>
-      <label>English Sentence</label>
-      <input id="af_q" value="${p.q||''}" placeholder="e.g. Are you from Madrid?">
-      <label>Correct Spanish (display answer)</label>
-      <input id="af_key" value="${p.key||''}" placeholder="e.g. ¿Eres de Madrid?">
-      <label>Accepted Translations (one per line — variants without accents, with pronouns, etc.)</label>
-      <textarea id="af_accept" placeholder="eres de madrid\ntu eres de madrid\ntú eres de madrid">${(p.accept||[]).join('\n')}</textarea>
-      <div class="admin-form-actions">
-        <button class="admin-btn admin-btn-primary" onclick="saveNewSentence(${p.editing?'true':'false'},'${encodeURIComponent(p.origQ||'')}')">${p.editing?'Save Changes':'Add Sentence'}</button>
-        <button class="admin-btn admin-btn-ghost" onclick="$('addFormContainer').innerHTML=''">Cancel</button>
-      </div>
-    </div>
-  `;
+function addLevel(){
+  const id=$('al_id').value.trim(),name=$('al_name').value.trim(),desc=$('al_desc').value.trim();
+  const isTopic=$('al_type').value==='topic',topicsNeeded=parseInt($('al_topics').value)||4;
+  if(!id||!name){alert('ID and Name required');return}
+  const lvl={id,name,desc,topicBased:isTopic};
+  if(isTopic){lvl.topics=[];lvl.topicsNeeded=topicsNeeded}else{lvl.verbs=[];lvl.complex=[]}
+  LEVELS.push(lvl);saveLevels();$('addLevelBox').innerHTML='';renderLevels();
 }
 
-function saveNewSentence(isEdit, origQEncoded) {
-  const levelId = $('af_level').value;
-  const verb = $('af_verb').value.trim().toLowerCase();
-  const type = $('af_type').value;
-  const q = $('af_q').value.trim();
-  const key = $('af_key').value.trim();
-  const accept = $('af_accept').value.split('\n').map(s=>s.trim()).filter(Boolean);
-
-  if (!verb || !q || !key || accept.length === 0) { alert('Please fill all fields'); return; }
-
-  const level = LEVELS.find(l => l.id === levelId);
-  if (!level) return;
-
-  if (isEdit) { deleteSentenceInternal(levelId, verb, type, decodeURIComponent(origQEncoded)); }
-
-  const newItem = { q, accept, key };
-
-  if (type === 'complex') {
-    level.complexPrompts.push(newItem);
-  } else {
-    let verbObj = level.simpleVerbs.find(v => v.verb === verb);
-    if (!verbObj) { verbObj = { verb, closed:[], open:[] }; level.simpleVerbs.push(verbObj); }
-    verbObj[type].push(newItem);
-  }
-
-  saveLevels();
-  $('addFormContainer').innerHTML = '';
-  renderSentenceTable();
-}
-
-function editSentence(levelId, verb, type, qEncoded) {
-  const q = decodeURIComponent(qEncoded);
-  const rows = flattenSentences();
-  const r = rows.find(r => r.level === levelId && r.verb === verb && r.type === type && r.q === q);
-  if (!r) return;
-  showAddForm({ level:levelId, verb, type, q:r.q, key:r.key, accept:r.accept, editing:true, origQ:q });
-}
-
-function deleteSentence(levelId, verb, type, qEncoded) {
-  if (!confirm('Delete this sentence?')) return;
-  deleteSentenceInternal(levelId, verb, type, decodeURIComponent(qEncoded));
-  saveLevels();
-  renderSentenceTable();
-}
-
-function deleteSentenceInternal(levelId, verb, type, q) {
-  const level = LEVELS.find(l => l.id === levelId);
-  if (!level) return;
-  if (type === 'complex') {
-    level.complexPrompts = level.complexPrompts.filter(s => s.q !== q);
-  } else {
-    const verbObj = level.simpleVerbs.find(v => v.verb === verb);
-    if (verbObj) verbObj[type] = verbObj[type].filter(s => s.q !== q);
-  }
-}
+function delLevel(i){if(!confirm('Delete level '+LEVELS[i].id+'?'))return;LEVELS.splice(i,1);saveLevels();renderLevels()}
 
 // ════════════════════════════════════════════════
-// ADMIN: STUDENT RESULTS (stored in localStorage)
+// ADMIN: STUDENT RESULTS
 // ════════════════════════════════════════════════
-function getStoredResults() {
-  try { return JSON.parse(localStorage.getItem('nivelsat_results')) || []; } catch(e) { return []; }
-}
-function storeResult(result) {
-  const all = getStoredResults();
-  all.unshift(result);
-  localStorage.setItem('nivelsat_results', JSON.stringify(all));
-}
+function getResults(){try{return JSON.parse(localStorage.getItem('ns_results'))||[]}catch(e){return[]}}
+function storeResult(r){const all=getResults();all.unshift(r);localStorage.setItem('ns_results',JSON.stringify(all))}
 
-function renderResults() {
-  const results = getStoredResults();
-  if (results.length === 0) {
-    $('resultsContainer').innerHTML = '<p style="color:#888;">No student results yet.</p>';
-    return;
-  }
-
-  let html = '';
-  results.forEach((r, idx) => {
-    const pct = r.answers.length > 0 ? Math.round(((r.correct + r.partial * 0.5) / r.answers.length) * 100) : 0;
-    html += `
-      <div class="result-card">
-        <div class="result-card-header">
-          <div>
-            <div class="result-card-name">${r.studentName || 'Student'}</div>
-            <div class="result-card-date">${r.date}</div>
-          </div>
-          <div style="text-align:right">
-            <div class="result-card-level">Level: ${r.level}</div>
-            <div style="font-size:0.82rem;color:#aaa;">${pct}% — ${r.correct}✓ ${r.partial}⚠ ${r.wrong}✗</div>
-          </div>
-        </div>
-        <span class="result-detail-toggle" onclick="toggleDetail(${idx})">Show details</span>
-        <div class="result-detail" id="detail-${idx}">
-          ${r.answers.map(a => `
-            <div class="result-answer">
-              <span style="color:#888;">${a.english}</span><br>
-              <span style="color:${a.isCorrect?'#7ecf78':a.isPartial?'#e8c36a':'#e88a6a'}">${a.isCorrect?'✅':a.isPartial?'⚠️':'❌'} ${a.student}</span>
-              ${!a.isCorrect ? `<br><span style="color:#7ecf78;font-size:0.78rem;">→ ${a.correct}</span>` : ''}
-            </div>
-          `).join('')}
-          ${getApiKey() ? `<button class="admin-btn admin-btn-primary" style="margin-top:14px;" onclick="runAIEval(${idx})">Run AI Evaluation</button>` : '<p style="font-size:0.75rem;color:#888;margin-top:12px;">Add Anthropic API key in Settings to enable AI evaluation.</p>'}
-          <div id="ai-eval-${idx}"></div>
-        </div>
-      </div>
-    `;
+function renderResults(){
+  const res=getResults();
+  if(!res.length){$('resultsBox').innerHTML='<p style="color:#888">No student results yet.</p>';return}
+  let h='';
+  res.forEach((r,i)=>{
+    const pct=r.answers.length>0?Math.round(((r.correct+r.partial*.5)/r.answers.length)*100):0;
+    h+=`<div class="res-card"><div class="res-hdr"><div><div class="res-name">${r.studentName||'Student'}</div><div class="res-date">${r.date}</div></div><div style="text-align:right"><div class="res-level">Level: ${r.level}</div><div style="font-size:.8rem;color:#aaa">${pct}% — ${r.correct}✓ ${r.partial}⚠ ${r.wrong}✗</div></div></div>
+    <span class="res-toggle" onclick="document.getElementById('det-${i}').classList.toggle('open')">Show details</span>
+    <div class="res-detail" id="det-${i}">
+      ${r.answers.map(a=>`<div class="res-ans"><span style="color:#888">${a.english}</span><br><span style="color:${a.isCorrect?'#7ecf78':a.isPartial?'#e8c36a':'#e88a6a'}">${a.isCorrect?'✅':a.isPartial?'⚠️':'❌'} ${a.student}</span>${!a.isCorrect?`<br><span style="color:#7ecf78;font-size:.76rem">→ ${a.correct}</span>`:''}</div>`).join('')}
+      ${r.evalText?`<div class="ai-eval"><div class="ai-eval-t">Evaluation</div>${r.evalText.replace(/\n/g,'<br>')}</div>`:''}
+      ${getKey()?`<button class="adm-btn adm-btn-p" style="margin-top:12px" onclick="runAI(${i})">Run AI Evaluation</button>`:'<p style="font-size:.72rem;color:#888;margin-top:10px">Add API key in Settings for AI evaluation.</p>'}
+      <div id="ai-${i}"></div>
+    </div></div>`;
   });
-  $('resultsContainer').innerHTML = html;
+  $('resultsBox').innerHTML=h;
 }
 
-function toggleDetail(idx) {
-  const el = document.getElementById('detail-' + idx);
-  el.classList.toggle('open');
-}
-
-async function runAIEval(idx) {
-  const results = getStoredResults();
-  const r = results[idx];
-  const container = document.getElementById('ai-eval-' + idx);
-  container.innerHTML = '<div class="ai-eval-loading">Evaluating with Claude... Please wait.</div>';
-
-  const answersText = r.answers.map(a =>
-    `English: ${a.english}\nStudent wrote: ${a.student}\nCorrect: ${a.correct}\nResult: ${a.isCorrect ? 'correct' : a.isPartial ? 'partial' : 'incorrect'}`
-  ).join('\n\n');
-
-  const prompt = `You are a Spanish language teacher evaluating a placement test. The student translated English sentences to Spanish. Here are their answers:
-
-${answersText}
-
-EVALUATION RULES:
-- Verb conjugation errors are CRITICAL mistakes (e.g. "hablas" instead of "hablo", wrong tense)
-- Missing accents (e.g. "esta" instead of "está") are MINOR — do NOT count as errors
-- Missing question marks (¿?) are MINOR — do NOT count as errors  
-- Punctuation differences are MINOR — do NOT count as errors
-- Adding subject pronouns (yo, tú) is CORRECT, not an error
-- Synonym use (e.g. "guapo" for "bonito") is CORRECT
-
-Please provide:
-1. Overall level assessment (A.1.0, A.1.1, A.1.2, or below A.1.0)
-2. Score summary (how many truly correct vs truly wrong when applying these rules)
-3. Strengths — what the student knows well
-4. Weaknesses — specific verb conjugations or structures to practice
-5. Detailed notes on any answers that the automatic system may have marked wrong but are actually acceptable
-6. Recommendation for next steps
-
-Be encouraging but honest. Respond in English.`;
-
-  try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': getApiKey(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1500, messages: [{ role: 'user', content: prompt }] }),
-    });
-    const data = await resp.json();
-    if (data.content && data.content[0]) {
-      container.innerHTML = `<div class="ai-eval"><div class="ai-eval-title">AI Evaluation by Claude</div>${data.content[0].text.replace(/\n/g,'<br>')}</div>`;
-    } else {
-      container.innerHTML = `<div class="ai-eval" style="color:#e88a6a;">Error: ${data.error?.message || 'Unknown error'}</div>`;
-    }
-  } catch(e) {
-    container.innerHTML = `<div class="ai-eval" style="color:#e88a6a;">Error: ${e.message}</div>`;
-  }
+async function runAI(idx){
+  const res=getResults(),r=res[idx];
+  const box=$('ai-'+idx);
+  box.innerHTML='<div style="color:var(--aa);padding:12px">Evaluating with Claude... Please wait.</div>';
+  const txt=r.answers.map(a=>`EN: ${a.english}\nStudent: ${a.student}\nCorrect: ${a.correct}\nResult: ${a.isCorrect?'correct':a.isPartial?'partial':'incorrect'}`).join('\n\n');
+  const prompt=`You are a Spanish language teacher evaluating a placement test. Here are the student's translations:\n\n${txt}\n\nEVALUATION RULES:\n- Verb conjugation errors are CRITICAL\n- Missing accents, question marks, punctuation = MINOR, not errors\n- Adding subject pronouns (yo, tú, él) = CORRECT\n- Synonyms (guapo/bonito, llevar/vestir, jugo/zumo) = CORRECT\n- Connectors (pero, porque, y, también) usage is important\n\nProvide:\n1. Overall level (A.1.0 / A.1.1 / A.1.2 / A.1.3 / A.1.4 or below)\n2. Adjusted score (re-evaluating with these rules)\n3. Strengths — what the student knows\n4. Weaknesses — specific conjugations to practice\n5. Answers the system marked wrong but are actually acceptable\n6. Recommendation for next steps\n\nBe encouraging but honest. Write in English.`;
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':getKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1500,messages:[{role:'user',content:prompt}]})});
+    const data=await resp.json();
+    if(data.content&&data.content[0]){box.innerHTML=`<div class="ai-eval"><div class="ai-eval-t">AI Evaluation by Claude</div>${data.content[0].text.replace(/\n/g,'<br>')}</div>`}
+    else{box.innerHTML=`<div class="ai-eval" style="color:#e88a6a">Error: ${data.error?.message||'Unknown error'}</div>`}
+  }catch(e){box.innerHTML=`<div class="ai-eval" style="color:#e88a6a">Error: ${e.message}</div>`}
 }
 
 // ════════════════════════════════════════════════
-// TEST ENGINE
+// TEST ENGINE (same as Part 1)
 // ════════════════════════════════════════════════
-let state = {};
-let answerLog = [];
+let state={},answerLog=[];
+function initState(){state={levelIdx:0,phase:'simple',verbIdx:0,itemIdx:0,complexIdx:0,questionsAsked:0,totalQuestions:countTotal(),levelResults:[],finished:false,topicIdx:0,topicsPassed:0,topicsAttempted:new Set(),currentTopicCorrect:0,currentTopicTotal:0,currentLevelAllCorrect:true};answerLog=[]}
+function countTotal(){let c=0;LEVELS.forEach(l=>{if(l.topicBased)(l.topics||[]).forEach(t=>t.verbs.forEach(v=>c+=v.items.length));else{(l.verbs||[]).forEach(v=>c+=v.items.length);c+=(l.complex||[]).length}});return c}
+function updateUI(){const p=state.totalQuestions>0?Math.round((state.questionsAsked/state.totalQuestions)*100):0;$('pBar').style.width=p+'%';const l=LEVELS[state.levelIdx];if(l)$('levelBadge').textContent=l.id;$('qCount').textContent=state.questionsAsked+' / '+state.totalQuestions}
 
-function initState() {
-  state = { levelIdx:0, phase:'simple', verbIdx:0, qType:'closed', qSubIdx:0,
-    questionsAsked:0, totalQuestions:countTotalQuestions(),
-    verbErrors:{}, wrongVerbCount:0, wrongConjCount:0,
-    levelResults:[], complexIdx:0, finished:false };
-  answerLog = [];
+const PRON=['yo','tu','tú','el','él','ella','usted','nosotros','nosotras','vosotros','vosotras','ellos','ellas','ustedes'];
+function strip(s){let w=s.split(' ');if(w.length>1&&PRON.includes(w[0]))w=w.slice(1);return w.join(' ').replace(/^a mi /,'').replace(/^a ti /,'').replace(/^a él /,'').replace(/^a el /,'').replace(/^a ella /,'').replace(/^a nosotros /,'').replace(/^a nosotras /,'').replace(/^a ellos /,'').replace(/^a ellas /,'').trim()}
+function isCorrect(a,q){const n=norm(a),ns=strip(n);return q.accept.some(x=>{const na=norm(x),nas=strip(na);return n===na||ns===na||n===nas||ns===nas})}
+function isPartial(a,q){const n=strip(norm(a));return q.accept.some(x=>{const w=strip(norm(x)).split(' ').filter(z=>z.length>2);const m=w.filter(z=>n.includes(z)).length;return m>=Math.ceil(w.length*.5)})}
+
+function getCurrent(){const l=LEVELS[state.levelIdx];if(!l)return null;if(l.topicBased){const tp=(l.topics||[])[state.topicIdx];if(!tp)return null;const v=tp.verbs[state.verbIdx];if(!v||state.itemIdx>=v.items.length)return null;return{q:v.items[state.itemIdx],verb:v.verb,topic:tp.name}}if(state.phase==='simple'){const v=(l.verbs||[])[state.verbIdx];if(!v||state.itemIdx>=v.items.length)return null;return{q:v.items[state.itemIdx],verb:v.verb}}return null}
+
+function askNext(){
+  if(state.finished)return;const l=LEVELS[state.levelIdx];if(!l){showReport();return}
+  if(state.phase==='complex'){const cx=l.complex||[];if(state.complexIdx>=cx.length){finishLevel();return}addMsg('<strong>'+cx[state.complexIdx].en+'</strong>','bot');return}
+  if(l.topicBased){const tp=(l.topics||[])[state.topicIdx];if(!tp){finishTopicLevel();return}const v=tp.verbs[state.verbIdx];if(!v){finishTopic();return}if(state.itemIdx>=v.items.length){state.verbIdx++;state.itemIdx=0;askNext();return}addMsg('<strong>'+v.items[state.itemIdx].en+'</strong>','bot');return}
+  const cur=getCurrent();if(!cur){state.verbIdx++;state.itemIdx=0;if(state.verbIdx>=(l.verbs||[]).length){goComplex();return}askNext();return}
+  addMsg('<strong>'+cur.q.en+'</strong>','bot');
 }
 
-const $ = id => document.getElementById(id);
-const chat = $('chat');
+function goComplex(){state.phase='complex';state.complexIdx=0;const l=LEVELS[state.levelIdx];if(!l.complex||!l.complex.length){finishLevel();return}addMsg('Complex sentences — '+l.id,'system');updateUI();askNext()}
+function finishTopic(){const l=LEVELS[state.levelIdx],tp=l.topics[state.topicIdx];const passed=state.currentTopicTotal>0&&(state.currentTopicCorrect/state.currentTopicTotal)>=.5;if(passed)state.topicsPassed++;state.topicsAttempted.add(state.topicIdx);state.topicIdx++;state.verbIdx=0;state.itemIdx=0;state.currentTopicCorrect=0;state.currentTopicTotal=0;if(state.topicIdx>=(l.topics||[]).length||state.topicsPassed>=(l.topicsNeeded||4)){finishTopicLevel();return}addMsg('Next topic: <strong>'+l.topics[state.topicIdx].name+'</strong>','system');updateUI();askNext()}
+function finishTopicLevel(){const l=LEVELS[state.levelIdx];const la=answerLog.filter(a=>a.level===l.id);const lc=la.filter(a=>a.isCorrect).length,lp=la.filter(a=>a.isPartial).length,lw=la.length-lc-lp;const pct=la.length?Math.round(((lc+lp*.5)/la.length)*100):0;const vs=bvs(la);state.levelResults.push({id:l.id,name:l.name,passed:state.topicsPassed>=(l.topicsNeeded||4),total:la.length,correct:lc,partial:lp,wrong:lw,pct,verbStats:vs,topicsPassed:state.topicsPassed});state.levelIdx++;resetLS();if(state.levelIdx>=LEVELS.length){showReport();return}addMsg('Starting <strong>'+LEVELS[state.levelIdx].name+'</strong>','system');updateUI();askNext()}
+function finishLevel(){const l=LEVELS[state.levelIdx];const la=answerLog.filter(a=>a.level===l.id);const lc=la.filter(a=>a.isCorrect).length,lp=la.filter(a=>a.isPartial).length,lw=la.length-lc-lp;const pct=la.length?Math.round(((lc+lp*.5)/la.length)*100):0;const passed=pct>=getThresh();const vs=bvs(la);state.levelResults.push({id:l.id,name:l.name,passed,total:la.length,correct:lc,partial:lp,wrong:lw,pct,verbStats:vs});state.levelIdx++;const wasAllCorrect=state.currentLevelAllCorrect;resetLS();if(state.levelIdx>=LEVELS.length){showReport();return}const nl=LEVELS[state.levelIdx];if(wasAllCorrect&&!nl.topicBased&&nl.complex&&nl.complex.length){addMsg('Excellent! Skipping to complex — <strong>'+nl.name+'</strong>','system');state.phase='complex';state.complexIdx=0}else{addMsg('Starting <strong>'+nl.name+'</strong>','system')}updateUI();askNext()}
+function resetLS(){state.phase='simple';state.verbIdx=0;state.itemIdx=0;state.complexIdx=0;state.topicIdx=0;state.topicsPassed=0;state.topicsAttempted=new Set();state.currentTopicCorrect=0;state.currentTopicTotal=0;state.currentLevelAllCorrect=true}
+function bvs(la){const vs={};la.forEach(a=>{if(!vs[a.verb])vs[a.verb]={total:0,correct:0,partial:0,wrong:0};vs[a.verb].total++;if(a.isCorrect)vs[a.verb].correct++;else if(a.isPartial)vs[a.verb].partial++;else vs[a.verb].wrong++});return vs}
 
-function addMsg(text, cls) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + cls;
-  div.innerHTML = text;
-  chat.appendChild(div);
-  div.scrollIntoView({ behavior:'smooth', block:'end' });
+function handleSubmit(e){
+  e.preventDefault();const inp=$('userInput'),ans=inp.value.trim();if(!ans||state.finished)return;addMsg(ans,'user');inp.value='';state.questionsAsked++;const l=LEVELS[state.levelIdx];
+  if(state.phase==='complex'){const cx=l.complex[state.complexIdx];const c=isCorrect(ans,cx),p=!c&&isPartial(ans,cx);answerLog.push({english:cx.en,student:ans,correct:cx.key,isCorrect:c,isPartial:p,level:l.id,verb:'complex'});if(!c)state.currentLevelAllCorrect=false;updateUI();setTimeout(()=>{state.complexIdx++;if(state.complexIdx>=(l.complex||[]).length)finishLevel();else askNext()},350);return}
+  if(l.topicBased){const tp=l.topics[state.topicIdx],v=tp.verbs[state.verbIdx],it=v.items[state.itemIdx];const c=isCorrect(ans,it),p=!c&&isPartial(ans,it);answerLog.push({english:it.en,student:ans,correct:it.key,isCorrect:c,isPartial:p,level:l.id,verb:v.verb,topic:tp.name});state.currentTopicTotal++;if(c)state.currentTopicCorrect++;if(!c)state.currentLevelAllCorrect=false;updateUI();setTimeout(()=>{state.itemIdx++;if(state.itemIdx>=v.items.length){state.verbIdx++;state.itemIdx=0;if(state.verbIdx>=tp.verbs.length){finishTopic();return}}askNext()},350);return}
+  const cur=getCurrent();if(!cur)return;const c=isCorrect(ans,cur.q),p=!c&&isPartial(ans,cur.q);answerLog.push({english:cur.q.en,student:ans,correct:cur.q.key,isCorrect:c,isPartial:p,level:l.id,verb:cur.verb});if(!c)state.currentLevelAllCorrect=false;updateUI();setTimeout(()=>{state.itemIdx++;const v=(l.verbs||[])[state.verbIdx];if(state.itemIdx>=v.items.length){state.verbIdx++;state.itemIdx=0;if(state.verbIdx>=(l.verbs||[]).length){goComplex();return}}askNext()},350);
 }
 
-function normalize(s) {
-  return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,;:]/g,'').replace(/\s+/g,' ').trim();
-}
-
-function countTotalQuestions() {
-  let c = 0;
-  for (const l of LEVELS) {
-    for (const v of l.simpleVerbs) c += v.closed.length + v.open.length;
-    c += l.complexPrompts.length;
-  }
-  return c;
-}
-
-function updateProgress() {
-  const pct = state.totalQuestions > 0 ? Math.round((state.questionsAsked / state.totalQuestions) * 100) : 0;
-  $('progressBar').style.width = pct + '%';
-  const level = LEVELS[state.levelIdx];
-  if (level) { $('levelBadge').textContent = level.id; $('levelBadge').className = 'level-badge level-' + level.color; }
-  $('questionCount').textContent = `${state.questionsAsked} / ${state.totalQuestions}`;
-}
-
-// Evaluation
-const SUBJECT_PRONOUNS = ['yo','tu','tú','el','él','ella','usted','nosotros','nosotras','vosotros','vosotras','ellos','ellas','ustedes'];
-function stripPronouns(s) {
-  let w = s.split(' ');
-  if (w.length > 1 && SUBJECT_PRONOUNS.includes(w[0])) w = w.slice(1);
-  let j = w.join(' ');
-  return j.replace(/^a mi /,'').replace(/^a ti /,'').trim();
-}
-
-function isCorrect(answer, qObj) {
-  const n = normalize(answer), ns = stripPronouns(n);
-  return qObj.accept.some(a => { const na=normalize(a), nas=stripPronouns(na); return n===na||ns===na||n===nas||ns===nas; });
-}
-function isPartial(answer, qObj) {
-  const n = stripPronouns(normalize(answer));
-  return qObj.accept.some(a => { const w=stripPronouns(normalize(a)).split(' ').filter(x=>x.length>2); const m=w.filter(x=>n.includes(x)).length; return m>=Math.ceil(w.length*0.6); });
-}
-
-// Question flow
-function getCurrentQuestion() {
-  const lvl = LEVELS[state.levelIdx];
-  if (!lvl || state.phase !== 'simple') return null;
-  const verb = lvl.simpleVerbs[state.verbIdx];
-  if (!verb) return null;
-  const pool = verb[state.qType];
-  if (state.qSubIdx < pool.length) return { question:pool[state.qSubIdx], verb:verb.verb };
-  return null;
-}
-
-function askNext() {
-  if (state.finished) return;
-  const lvl = LEVELS[state.levelIdx];
-  if (state.phase === 'complex') {
-    const cp = lvl.complexPrompts[state.complexIdx];
-    if (!cp) { finishLevel(); return; }
-    addMsg(`<strong>${cp.q}</strong>`, 'bot');
-    return;
-  }
-  const q = getCurrentQuestion();
-  if (!q) { advance(); return; }
-  addMsg(`<strong>${q.question.q}</strong>`, 'bot');
-}
-
-function advance() {
-  const lvl = LEVELS[state.levelIdx];
-  if (state.phase === 'simple') {
-    const verb = lvl.simpleVerbs[state.verbIdx];
-    if (state.qType === 'closed') {
-      state.qSubIdx++;
-      if (state.qSubIdx >= verb.closed.length) { state.qType='open'; state.qSubIdx=0; }
-      askNext(); return;
-    }
-    if (state.qType === 'open') {
-      state.qSubIdx++;
-      if (state.qSubIdx >= verb.open.length) {
-        state.verbIdx++; state.qType='closed'; state.qSubIdx=0;
-        if (state.verbIdx >= lvl.simpleVerbs.length) { goComplex(); return; }
-      }
-      askNext(); return;
-    }
-  }
-  if (state.phase === 'complex') {
-    state.complexIdx++;
-    if (state.complexIdx >= lvl.complexPrompts.length) { finishLevel(); return; }
-    askNext();
-  }
-}
-
-function goComplex() {
-  state.phase='complex'; state.complexIdx=0;
-  addMsg(`Complex sentences — Level ${LEVELS[state.levelIdx].id}`, 'system');
-  updateProgress(); askNext();
-}
-
-function finishLevel() {
-  const lvl = LEVELS[state.levelIdx];
-  const la = answerLog.filter(a => a.level === lvl.id);
-  const lc = la.filter(a => a.isCorrect).length;
-  const lp = la.filter(a => a.isPartial).length;
-  const lw = la.length - lc - lp;
-  const pct = la.length > 0 ? Math.round(((lc + lp*0.5) / la.length) * 100) : 0;
-  const passed = pct >= getThreshold();
-  const verbStats = {};
-  for (const a of la) {
-    if (!verbStats[a.verb]) verbStats[a.verb] = {total:0,correct:0,partial:0,wrong:0};
-    verbStats[a.verb].total++;
-    if (a.isCorrect) verbStats[a.verb].correct++; else if (a.isPartial) verbStats[a.verb].partial++; else verbStats[a.verb].wrong++;
-  }
-  state.levelResults.push({ id:lvl.id, name:lvl.name, passed, total:la.length, correct:lc, partial:lp, wrong:lw, pct, verbStats });
-
-  state.levelIdx++; state.verbIdx=0; state.qType='closed'; state.qSubIdx=0;
-  state.phase='simple'; state.wrongVerbCount=0; state.wrongConjCount=0; state.verbErrors={};
-
-  if (state.levelIdx >= LEVELS.length) { showReport(); return; }
-  addMsg(`Next: <strong>${LEVELS[state.levelIdx].name}</strong>`, 'system');
-  updateProgress(); askNext();
-}
-
-function handleSubmit(e) {
-  e.preventDefault();
-  const input = $('userInput');
-  const answer = input.value.trim();
-  if (!answer || state.finished) return;
-  addMsg(answer, 'user');
-  input.value = '';
-  state.questionsAsked++;
-  const lvl = LEVELS[state.levelIdx];
-
-  if (state.phase === 'complex') {
-    const cp = lvl.complexPrompts[state.complexIdx];
-    const c = isCorrect(answer, cp), p = !c && isPartial(answer, cp);
-    answerLog.push({ english:cp.q, student:answer, correct:cp.key, isCorrect:c, isPartial:p, level:lvl.id, verb:'complex' });
-    updateProgress();
-    setTimeout(() => { state.complexIdx++; if (state.complexIdx >= lvl.complexPrompts.length) finishLevel(); else askNext(); }, 400);
-    return;
-  }
-
-  const q = getCurrentQuestion();
-  if (!q) return;
-  const c = isCorrect(answer, q.question), p = !c && isPartial(answer, q.question);
-  answerLog.push({ english:q.question.q, student:answer, correct:q.question.key, isCorrect:c, isPartial:p, level:lvl.id, verb:q.verb });
-  updateProgress();
-  setTimeout(() => advance(), 400);
-}
-
-function showReport() {
-  state.finished = true;
-  $('inputForm').style.display = 'none';
-  $('progressSection').style.display = 'none';
-
-  const tc = answerLog.filter(a=>a.isCorrect).length;
-  const tp = answerLog.filter(a=>a.isPartial).length;
-  const tw = answerLog.length - tc - tp;
-  const pct = answerLog.length > 0 ? Math.round(((tc + tp*0.5) / answerLog.length) * 100) : 0;
-  const cls = pct >= 70 ? 'high' : pct >= 40 ? 'mid' : 'low';
-  const hp = state.levelResults.filter(r=>r.passed).pop();
-  const overallLevel = hp ? hp.id : 'Below A.1.0';
+// ════════════════════════════════════════════════
+// REPORT
+// ════════════════════════════════════════════════
+function showReport(){
+  state.finished=true;$('inputForm').style.display='none';$('progressSection').style.display='none';
+  const tc=answerLog.filter(a=>a.isCorrect).length,tp=answerLog.filter(a=>a.isPartial).length,tw=answerLog.length-tc-tp;
+  const pct=answerLog.length?Math.round(((tc+tp*.5)/answerLog.length)*100):0;
+  const cls=pct>=70?'high':pct>=40?'mid':'low';
+  const hp=state.levelResults.filter(r=>r.passed).pop();
+  const overallLevel=hp?hp.id:'Below A.1.0';
+  const evalText=buildEval(overallLevel,pct,tc,tp,tw);
 
   // Store result
-  storeResult({
-    studentName: 'Student',
-    date: new Date().toLocaleString(),
-    level: overallLevel,
-    correct: tc, partial: tp, wrong: tw,
-    answers: answerLog,
-    levelResults: state.levelResults,
-  });
+  storeResult({studentName:'Student',date:new Date().toLocaleString(),level:overallLevel,correct:tc,partial:tp,wrong:tw,answers:answerLog,levelResults:state.levelResults,evalText});
 
-  let levelCards = '';
-  for (const r of state.levelResults) {
-    let verbRows = '';
-    for (const [verb, stats] of Object.entries(r.verbStats)) {
-      const vPct = stats.total > 0 ? Math.round(((stats.correct+stats.partial*0.5)/stats.total)*100) : 0;
-      const vColor = vPct>=80?'var(--success)':vPct>=50?'var(--warning)':'var(--error)';
-      verbRows += `<div class="verb-row"><span class="verb-name">${verb==='complex'?'Complex':verb}</span><div class="verb-bar-bg"><div class="verb-bar-fill" style="width:${vPct}%;background:${vColor}"></div></div><span class="verb-pct">${stats.correct}/${stats.total}</span></div>`;
-    }
-    levelCards += `<div class="level-card"><div class="level-card-header"><div><div class="level-card-title">${r.name}</div><div class="level-card-score">${r.correct} correct, ${r.partial} close, ${r.wrong} incorrect — ${r.pct}%</div></div><span class="level-tag ${r.passed?'passed':'failed'}">${r.passed?'Passed':'Not passed'}</span></div><div class="verb-breakdown">${verbRows}</div></div>`;
-  }
+  let lCards='';
+  state.levelResults.forEach(r=>{let vR='';Object.entries(r.verbStats).forEach(([v,s])=>{const vp=s.total?Math.round(((s.correct+s.partial*.5)/s.total)*100):0;const vc=vp>=80?'var(--success)':vp>=50?'var(--warning)':'var(--error)';vR+=`<div class="verb-row"><span class="vb-name">${v==='complex'?'Complex':v}</span><div class="vb-bar-bg"><div class="vb-bar" style="width:${vp}%;background:${vc}"></div></div><span class="vb-score">${s.correct}/${s.total}</span></div>`});const tn=r.topicsPassed!=null?` (${r.topicsPassed} topics passed)`:'';lCards+=`<div class="level-card"><div class="level-card-hdr"><div><div class="level-card-title">${r.name}</div><div class="level-card-score">${r.correct}✓ ${r.partial}⚠ ${r.wrong}✗ — ${r.pct}%${tn}</div></div><span class="lvl-tag ${r.passed?'pass':'fail'}">${r.passed?'Passed':'Not passed'}</span></div>${vR}</div>`});
 
-  const mistakes = answerLog.filter(a => !a.isCorrect);
-  let mistakesHTML = '';
-  if (mistakes.length > 0) {
-    mistakesHTML = '<h3>Corrections</h3>';
-    for (const lvl of LEVELS) {
-      const lm = mistakes.filter(a => a.level === lvl.id);
-      if (lm.length === 0) continue;
-      mistakesHTML += `<div class="mistakes-level-title">${lvl.id}</div>`;
-      for (const a of lm) {
-        mistakesHTML += `<div class="answer-row"><div class="english">${a.english}</div><div class="student wrong-ans"><span class="icon">${a.isPartial?'⚠️':'❌'}</span>${a.student}</div><div class="correct-ans" style="font-size:0.82rem">→ ${a.correct}</div></div>`;
-      }
-    }
-  } else {
-    mistakesHTML = '<div style="text-align:center;padding:16px;color:var(--success);font-weight:600">Perfect score!</div>';
-  }
+  const mis=answerLog.filter(a=>!a.isCorrect);let mH='';
+  if(mis.length){mH='<h3>Corrections</h3>';LEVELS.forEach(l=>{const lm=mis.filter(a=>a.level===l.id);if(!lm.length)return;mH+=`<div class="mistake-hdr">${l.id}</div>`;lm.forEach(a=>{mH+=`<div class="ans-row"><div class="ans-en">${a.english}</div><div class="ans-stu ans-bad"><span class="ans-icon">${a.isPartial?'⚠️':'❌'}</span>${a.student}</div><div class="ans-ok" style="font-size:.8rem">→ ${a.correct}</div></div>`})})}
 
-  const html = `<div class="report"><h2>Test Results</h2><div class="overall-box ${cls}">Your level: <strong>${overallLevel}</strong></div><div class="overall-stats"><div class="stat-item"><div class="stat-number" style="color:var(--success)">${tc}</div><div class="stat-label">Correct</div></div><div class="stat-item"><div class="stat-number" style="color:var(--warning)">${tp}</div><div class="stat-label">Close</div></div><div class="stat-item"><div class="stat-number" style="color:var(--error)">${tw}</div><div class="stat-label">Incorrect</div></div><div class="stat-item"><div class="stat-number">${pct}%</div><div class="stat-label">Score</div></div></div><h3>Level Breakdown</h3>${levelCards}${mistakesHTML}<button class="btn btn-primary restart-btn" onclick="restartTest()">Restart Test</button></div>`;
-
-  const div = document.createElement('div');
-  div.innerHTML = html;
-  chat.appendChild(div);
-  div.scrollIntoView({ behavior:'smooth' });
+  const html=`<div class="report"><h2>Test Results</h2><div class="overall-box ${cls}">Your level: <strong>${overallLevel}</strong></div><div class="stats-row"><div class="stat-item"><div class="stat-num" style="color:var(--success)">${tc}</div><div class="stat-lbl">Correct</div></div><div class="stat-item"><div class="stat-num" style="color:var(--warning)">${tp}</div><div class="stat-lbl">Close</div></div><div class="stat-item"><div class="stat-num" style="color:var(--error)">${tw}</div><div class="stat-lbl">Incorrect</div></div><div class="stat-item"><div class="stat-num">${pct}%</div><div class="stat-lbl">Score</div></div></div><div class="eval-text"><div class="eval-title">Evaluation</div>${evalText}</div><h3>Level Breakdown</h3>${lCards}${mH}<button class="btn btn-primary restart-btn" onclick="restartTest()">Restart Test</button></div>`;
+  const d=document.createElement('div');d.innerHTML=html;chat.appendChild(d);d.scrollIntoView({behavior:'smooth'});
 }
 
-function restartTest() {
-  chat.innerHTML = '';
-  $('inputForm').style.display = 'flex';
-  $('progressSection').style.display = 'block';
-  $('inputArea').style.display = 'flex';
-  initState();
-  startTest();
+function buildEval(level,pct,tc,tp,tw){
+  const L=[];L.push(`Overall placement: ${level} (${pct}% score)\n`);
+  const allV={};answerLog.forEach(a=>{if(a.verb==='complex')return;if(!allV[a.verb])allV[a.verb]={c:0,p:0,w:0,t:0};allV[a.verb].t++;if(a.isCorrect)allV[a.verb].c++;else if(a.isPartial)allV[a.verb].p++;else allV[a.verb].w++});
+  const good=[],weak=[];Object.entries(allV).forEach(([v,d])=>{const r=d.t?(d.c+d.p*.5)/d.t:0;if(r>=.8)good.push(v);else if(r<.5)weak.push(v)});
+  L.push('STRENGTHS:');
+  if(good.length)L.push(`Good conjugation of: ${good.join(', ')}.`);
+  if(tc>tw)L.push('Good understanding of basic sentence structure.');
+  const cx=answerLog.filter(a=>a.verb==='complex'),cxOk=cx.filter(a=>a.isCorrect).length;
+  if(cxOk>0)L.push('Can form complex sentences with connectors (pero, porque, y).');
+  const emphatic=answerLog.some(a=>norm(a.student).includes('a mi me gusta')||norm(a.student).includes('a nosotros nos'));
+  if(emphatic)L.push('Uses emphatic GUSTAR forms correctly (a mí me gusta...) — positive.');
+  L.push('');L.push('AREAS TO IMPROVE:');
+  if(weak.length)L.push(`Verb conjugation needs work: ${weak.join(', ')}.`);
+  const conjErr=answerLog.filter(a=>!a.isCorrect&&a.verb!=='complex');
+  const vm={};conjErr.forEach(a=>{if(!vm[a.verb])vm[a.verb]=0;vm[a.verb]++});
+  Object.entries(vm).forEach(([v,n])=>{if(n>=2)L.push(`"${v}" was consistently incorrect — practice conjugation.`)});
+  if(cxOk===0&&cx.length)L.push('Struggles with complex sentences using connectors.');
+  const topicR=state.levelResults.filter(r=>r.topicsPassed!=null);
+  if(topicR.length){L.push('');L.push('TOPICS:');topicR.forEach(r=>L.push(`${r.name}: ${r.topicsPassed} topics passed.`))}
+  L.push('');L.push('NOTES:');
+  L.push('Accents, question marks, and punctuation were not evaluated (minor).');
+  L.push('Subject pronouns (yo, tú, él...) are optional and always accepted.');
+  L.push('Evaluation focuses on verb conjugation accuracy and connector usage.');
+  L.push('');L.push('RECOMMENDATION:');
+  if(level==='A.1.4')L.push('Solid A1 foundation. Ready to move to A2.');
+  else if(level==='A.1.3')L.push('Expand vocabulary for ser, estar, tener, hacer with new adjectives.');
+  else if(level==='A.1.2')L.push('Practice conjugating in all persons (él/ella, nosotros, ellos).');
+  else if(level==='A.1.1')L.push('Work on topic-based vocabulary (food, school, family, etc.).');
+  else if(level==='A.1.0')L.push('Expand verb repertoire: add llamarse, gustar, ir.');
+  else L.push('Start with basic conjugation in first/second person: ser, estar, tener, hablar, vivir.');
+  return L.join('\n');
 }
 
-function startTest() {
-  updateProgress();
-  addMsg('Welcome to the Spanish Level Test.<br>Translate each sentence into Spanish.', 'system');
-  setTimeout(() => askNext(), 500);
-}
-
-initState();
-startTest();
+// ════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════
+function restartTest(){chat.innerHTML='';$('inputForm').style.display='flex';$('progressSection').style.display='block';$('inputArea').style.display='flex';initState();startTest()}
+function startTest(){updateUI();addMsg('Welcome to the Spanish Level Test.<br>Translate each sentence into Spanish.<br>Accents and question marks are not evaluated.','system');addMsg('Starting <strong>'+LEVELS[0].name+'</strong>','system');setTimeout(()=>askNext(),500)}
+initState();startTest();
 </script>
 </body>
 </html>
